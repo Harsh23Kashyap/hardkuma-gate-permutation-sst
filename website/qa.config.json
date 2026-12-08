@@ -1,0 +1,124 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "hardkuma-bench-prefs"
+ ],
+ "steps": [
+  {
+   "name": "choose sentence 34",
+   "actions": [
+    {
+     "select": [
+      "#case",
+      "34"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "3 of 17 words"
+     ]
+    },
+    {
+     "text": [
+      "#result",
+      "Own gates.*right"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add two sentences to the comparison",
+   "actions": [
+    {
+     "select": [
+      "#case",
+      "34"
+     ]
+    },
+    {
+     "click": "#pin"
+    },
+    {
+     "select": [
+      "#case",
+      "10"
+     ]
+    },
+    {
+     "click": "#pin"
+    }
+   ],
+   "expect": [
+    {
+     "count": [
+      "#compare tbody tr",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open limits",
+   "actions": [
+    {
+     "click": "details:nth-of-type(2) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details[open] li"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "select": [
+     "#case",
+     "34"
+    ]
+   },
+   {
+    "click": "#pin"
+   },
+   {
+    "select": [
+     "#case",
+     "10"
+    ]
+   },
+   {
+    "click": "#pin"
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file} website/dist/data.json"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 8
+}

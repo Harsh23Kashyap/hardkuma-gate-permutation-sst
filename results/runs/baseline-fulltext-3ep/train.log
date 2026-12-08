@@ -1,0 +1,116 @@
+device: cpu
+save_path            : ./results/runs/baseline-fulltext-3ep/out
+resume_snapshot      :           
+num_iterations       :         -3
+batch_size           :         25
+eval_batch_size      :         25
+embed_size           :        300
+proj_size            :        300
+hidden_size          :        150
+lr                   :     0.0002
+min_lr               :      1e-05
+lr_decay             :        0.5
+threshold            :     0.0001
+cooldown             :          5
+patience             :          5
+weight_decay         :      1e-05
+max_grad_norm        :        5.0
+model                : baseline  
+dist                 :           
+print_every          :        100
+eval_every           :         -1
+save_every           :         -1
+dropout              :        0.5
+layer                : lstm      
+fix_emb              :          1
+dependent_z          :          0
+sparsity             :        0.0
+coherence            :        0.0
+selection            :        1.0
+lasso                :        0.0
+lagrange_lr          :       0.01
+lagrange_alpha       :       0.99
+lambda_init          :     0.0001
+word_vectors         : ../../cache/datasets/glove-sst-filtered-bastings/glove.840B.300d.sst.txt
+Loading data
+train 8544
+dev 1101
+test 1101
+Set eval_every to 341
+Set num_iterations to 1023
+First train example: Example(tokens=['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.'], label=3, token_labels=[2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2])
+First train example tokens: ['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.']
+First train example label: 3
+Classifier #params: 543905
+Glorot init
+unchanged  embed.weight         torch.Size([20727, 300])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     classifier.output_layer.1.weight torch.Size([5, 300])
+zeros      classifier.output_layer.1.bias torch.Size([5])
+fixed word embeddings
+Baseline(
+  (embed): Embedding(20727, 300, padding_idx=1)
+  (classifier): Classifier(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (output_layer): Sequential(
+      (0): Dropout(p=0.5, inplace=False)
+      (1): Linear(in_features=300, out_features=5, bias=True)
+      (2): LogSoftmax(dim=-1)
+    )
+  )
+  (criterion): NLLLoss()
+)
+embed.weight             [20727, 300] requires_grad=False
+classifier.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+classifier.output_layer.1.weight [5, 300]     requires_grad=True
+classifier.output_layer.1.bias [5]          requires_grad=True
+
+Total parameters: 6762005
+
+Shuffling training data
+Epoch 0 Iter 100 time=0m loss=1.6023 
+Epoch 0 Iter 200 time=0m loss=1.5613 
+Epoch 0 Iter 300 time=0m loss=1.5373 
+# epoch 0 iter 341: dev loss 1.4539 acc 0.3624
+Shuffling training data
+Epoch 1 Iter 400 time=0m loss=1.4995 
+Epoch 1 Iter 500 time=0m loss=1.4270 
+Epoch 1 Iter 600 time=0m loss=1.3876 
+# epoch 1 iter 682: dev loss 1.3472 acc 0.4142
+Shuffling training data
+Epoch 2 Iter 700 time=0m loss=1.3783 
+Epoch 2 Iter 800 time=0m loss=1.3629 
+Epoch 2 Iter 900 time=0m loss=1.3618 
+Epoch 2 Iter 1000 time=0m loss=1.3275 
+# epoch 2 iter 1023: dev loss 1.3529 acc 0.3987
+# Done training
+# Loading best model
+No model found.
+# Evaluating
+best model iter 0: dev loss 1.3529 acc 0.3987 test loss 1.3529 acc 0.3987
+test loss 1.3529253052526826
+test acc 0.3987284287008186
+
+--- stderr ---
+./environment/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(

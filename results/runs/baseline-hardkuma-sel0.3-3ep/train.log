@@ -1,0 +1,173 @@
+device: cpu
+save_path            : ./results/runs/baseline-hardkuma-sel0.3-3ep/out
+resume_snapshot      :           
+num_iterations       :         -3
+batch_size           :         25
+eval_batch_size      :         25
+embed_size           :        300
+proj_size            :        300
+hidden_size          :        150
+lr                   :     0.0002
+min_lr               :      1e-05
+lr_decay             :        0.5
+threshold            :     0.0001
+cooldown             :          5
+patience             :          5
+weight_decay         :      1e-05
+max_grad_norm        :        5.0
+model                : latent    
+dist                 :           
+print_every          :        100
+eval_every           :         -1
+save_every           :         -1
+dropout              :        0.5
+layer                : lstm      
+fix_emb              :          1
+dependent_z          :          0
+sparsity             :        0.0
+coherence            :        0.0
+selection            :        0.3
+lasso                :        0.0
+lagrange_lr          :       0.01
+lagrange_alpha       :       0.99
+lambda_init          :     0.0001
+word_vectors         : ../../cache/datasets/glove-sst-filtered-bastings/glove.840B.300d.sst.txt
+Loading data
+train 8544
+dev 1101
+test 1101
+Set eval_every to 341
+Set num_iterations to 1023
+First train example: Example(tokens=['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.'], label=3, token_labels=[2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2])
+First train example tokens: ['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.']
+First train example label: 3
+Classifier #params: 543905
+IndependentLatentModel #params: 543002
+Glorot init
+unchanged  embed.weight         torch.Size([20727, 300])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     classifier.output_layer.1.weight torch.Size([5, 300])
+zeros      classifier.output_layer.1.bias torch.Size([5])
+xavier_n   latent_model.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   latent_model.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      latent_model.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      latent_model.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   latent_model.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   latent_model.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      latent_model.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      latent_model.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     latent_model.z_layer.layer_a.0.weight torch.Size([1, 300])
+zeros      latent_model.z_layer.layer_a.0.bias torch.Size([1])
+xavier     latent_model.z_layer.layer_b.0.weight torch.Size([1, 300])
+zeros      latent_model.z_layer.layer_b.0.bias torch.Size([1])
+fixed word embeddings
+LatentRationaleModel(
+  (embed): Embedding(20727, 300, padding_idx=1)
+  (classifier): Classifier(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (output_layer): Sequential(
+      (0): Dropout(p=0.5, inplace=False)
+      (1): Linear(in_features=300, out_features=5, bias=True)
+      (2): LogSoftmax(dim=-1)
+    )
+  )
+  (latent_model): IndependentLatentModel(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (z_layer): KumaGate(
+      (layer_a): Sequential(
+        (0): Linear(in_features=300, out_features=1, bias=True)
+        (1): Softplus(beta=1.0, threshold=20.0)
+      )
+      (layer_b): Sequential(
+        (0): Linear(in_features=300, out_features=1, bias=True)
+        (1): Softplus(beta=1.0, threshold=20.0)
+      )
+    )
+  )
+  (criterion): NLLLoss()
+)
+embed.weight             [20727, 300] requires_grad=False
+classifier.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+classifier.output_layer.1.weight [5, 300]     requires_grad=True
+classifier.output_layer.1.bias [5]          requires_grad=True
+latent_model.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+latent_model.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+latent_model.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+latent_model.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+latent_model.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+latent_model.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+latent_model.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+latent_model.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+latent_model.z_layer.layer_a.0.weight [1, 300]     requires_grad=True
+latent_model.z_layer.layer_a.0.bias [1]          requires_grad=True
+latent_model.z_layer.layer_b.0.weight [1, 300]     requires_grad=True
+latent_model.z_layer.layer_b.0.bias [1]          requires_grad=True
+
+Total parameters: 7305007
+
+Shuffling training data
+Epoch 0 Iter 100 time=0m loss=1.5847 ce 1.7322 cost0_l0 0.8770 target0 0.3000 c0_hat 0.5770 c0 0.3603 lambda0 0.0001 lagrangian0 0.0001 a 0.7481 b 0.7808 p0 0.1116 pc 0.7961 p1 0.0923 selected 0.8884
+Epoch 0 Iter 200 time=0m loss=1.5503 ce 1.5186 cost0_l0 0.9426 target0 0.3000 c0_hat 0.6426 c0 0.5155 lambda0 0.0002 lagrangian0 0.0001 a 0.8849 b 0.7257 p0 0.0581 pc 0.7597 p1 0.1822 selected 0.9419
+Epoch 0 Iter 300 time=0m loss=1.5376 ce 1.5321 cost0_l0 0.9753 target0 0.3000 c0_hat 0.6753 c0 0.6026 lambda0 0.0003 lagrangian0 0.0002 a 1.1743 b 0.6476 p0 0.0143 pc 0.6995 p1 0.2862 selected 0.9857
+# epoch 0 iter 341: dev loss 1.4151 ce 1.4148 cost0_l0 0.9945 target0 0.3000 c0_hat 0.6945 c0 0.6431 lambda0 0.0005 lagrangian0 0.0004 a 1.5673 b 0.5284 acc 0.3715 p0 0.0000 pc 0.3591 p1 0.6409 selected 1.0000
+Shuffling training data
+Epoch 1 Iter 400 time=0m loss=1.4337 ce 1.3768 cost0_l0 0.9936 target0 0.3000 c0_hat 0.6936 c0 0.6719 lambda0 0.0009 lagrangian0 0.0006 a 1.7141 b 0.4815 p0 0.0049 pc 0.3605 p1 0.6346 selected 0.9951
+Epoch 1 Iter 500 time=0m loss=1.4058 ce 1.3095 cost0_l0 0.9938 target0 0.3000 c0_hat 0.6938 c0 0.6868 lambda0 0.0017 lagrangian0 0.0012 a 1.7600 b 0.5154 p0 0.0063 pc 0.3737 p1 0.6200 selected 0.9937
+Epoch 1 Iter 600 time=0m loss=1.3916 ce 1.3233 cost0_l0 0.9879 target0 0.3000 c0_hat 0.6879 c0 0.6911 lambda0 0.0034 lagrangian0 0.0023 a 1.4541 b 0.7711 p0 0.0183 pc 0.6972 p1 0.2846 selected 0.9817
+# epoch 1 iter 682: dev loss 1.3204 ce 1.3155 cost0_l0 0.9978 target0 0.3000 c0_hat 0.6978 c0 0.6941 lambda0 0.0070 lagrangian0 0.0049 a 2.3891 b 0.8208 acc 0.4214 p0 0.0000 pc 0.7300 p1 0.2700 selected 1.0000
+Shuffling training data
+Epoch 2 Iter 700 time=0m loss=1.3752 ce 1.2868 cost0_l0 0.9957 target0 0.3000 c0_hat 0.6957 c0 0.6951 lambda0 0.0092 lagrangian0 0.0064 a 2.1527 b 0.7667 p0 0.0000 pc 0.6118 p1 0.3882 selected 1.0000
+Epoch 2 Iter 800 time=0m loss=1.3470 ce 1.3283 cost0_l0 0.9961 target0 0.3000 c0_hat 0.6961 c0 0.6934 lambda0 0.0185 lagrangian0 0.0129 a 1.9842 b 0.6809 p0 0.0023 pc 0.5023 p1 0.4955 selected 0.9977
+Epoch 2 Iter 900 time=0m loss=1.3655 ce 1.3582 cost0_l0 0.9799 target0 0.3000 c0_hat 0.6799 c0 0.6913 lambda0 0.0370 lagrangian0 0.0252 a 1.5788 b 0.8522 p0 0.0230 pc 0.6805 p1 0.2966 selected 0.9770
+Epoch 2 Iter 1000 time=0m loss=1.3572 ce 1.0578 cost0_l0 0.9207 target0 0.3000 c0_hat 0.6207 c0 0.6672 lambda0 0.0732 lagrangian0 0.0454 a 1.3646 b 0.9475 p0 0.0907 pc 0.6701 p1 0.2392 selected 0.9093
+# epoch 2 iter 1023: dev loss 1.3902 ce 1.3263 cost0_l0 0.8906 target0 0.3000 c0_hat 0.5906 c0 0.6454 lambda0 0.0990 lagrangian0 0.0584 a 1.2974 b 1.1477 acc 0.4223 p0 0.0714 pc 0.7874 p1 0.1413 selected 0.9286
+# Done training
+# Loading best model
+No model found.
+# Evaluating
+best model iter 0: dev loss 1.4086 ce 1.3263 cost0_l0 0.8906 target0 0.3000 c0_hat 0.5906 c0 0.6254 lambda0 0.1316 lagrangian0 0.0777 a 1.2974 b 1.1477 acc 0.4223 p0 0.0714 pc 0.7874 p1 0.1413 selected 0.9286 test loss 1.4328 ce 1.3263 cost0_l0 0.8906 target0 0.3000 c0_hat 0.5906 c0 0.6126 lambda0 0.1739 lagrangian0 0.1026 a 1.2974 b 1.1477 acc 0.4223 p0 0.0714 pc 0.7874 p1 0.1413 selected 0.9286
+test loss 1.4328007116616563
+test ce 1.3263385710543956
+test cost0_l0 0.89055535557187
+test target0 0.29999999999972754
+test c0_hat 0.5905553436512135
+test c0 0.6125900152046675
+test lambda0 0.17385542610615645
+test lagrangian0 0.10256019107426433
+test a 1.2974198608360668
+test b 1.147687105564111
+test acc 0.4223433242502976
+test p0 0.07135470527404007
+test pc 0.7873930619535213
+test p1 0.1412522327723916
+test selected 0.9286452947259599
+
+--- stderr ---
+./environment/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(

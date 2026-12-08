@@ -1,0 +1,113 @@
+{
+ "paper": {
+  "title": "Interpretable Neural Predictions with Differentiable Binary Variables",
+  "version": "ACL 2019 Anthology P19-1284 (PDF ModDate 2024-02-26)",
+  "url": "https://aclanthology.org/P19-1284.pdf",
+  "pdf_sha256": "7e53760688f7295a438748d41124148f1e4d2423fe86c7fe327ceb193e31b99f"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (page 1 part)",
+  "3.2 to 3.3 HardKuma probabilities and reparameterization (page 4)",
+  "4 Controlled Sparsity",
+  "5 Sentiment Classification",
+  "6 Experiments goal",
+  "6.2 Sentiment Classification (Results, Analysis)",
+  "Figure 4",
+  "Figure 5",
+  "8 Conclusions",
+  "Appendix B.2 Sentiment Classification (SST), Table 5"
+ ],
+ "pages_total": 15,
+ "pages_read": 7,
+ "pages_skimmed": 8,
+ "pages_read_list": [
+  1,
+  4,
+  5,
+  6,
+  7,
+  8,
+  14
+ ],
+ "pages_skimmed_list": [
+  2,
+  3,
+  9,
+  10,
+  11,
+  12,
+  13,
+  15
+ ],
+ "figures_total": 10,
+ "figures_inspected": [
+  "Figure 3 (page 6, as image)",
+  "Figure 4 (page 7, as image)",
+  "Figure 5 (page 7, as image)",
+  "Table 2 (page 6, as image)",
+  "Table 3 (page 7, as image)",
+  "Table 5 (page 14, text)"
+ ],
+ "code": {
+  "repo": "https://github.com/bastings/interpretable_predictions",
+  "commit": "fef61833bd22205dc2d4f77e2c0ed3f40cbe8ea6",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "latent_rationale/sst/models/latent.py",
+    "lines": 200
+   },
+   {
+    "path": "latent_rationale/sst/util.py",
+    "lines": 66
+   },
+   {
+    "path": "latent_rationale/sst/train.py",
+    "lines": 25
+   },
+   {
+    "path": "README.md",
+    "lines": 130
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 4
+   },
+   {
+    "path": "download_data.sh",
+    "lines": 52
+   },
+   {
+    "path": "LICENSE",
+    "lines": 5
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "latent_rationale/beer",
+   "reason": "BeerAdvocate experiment not reproduced"
+  },
+  {
+   "path": "latent_rationale/snli",
+   "reason": "SNLI attention experiment not reproduced"
+  },
+  {
+   "path": "latent_rationale/sst/models/rl.py",
+   "reason": "Bernoulli baseline; read in the next stage only if it is run"
+  },
+  {
+   "path": "latent_rationale/common/latent.py and latent_rationale/nn/kuma*.py",
+   "reason": "HardKuma gate internals not yet read; next stage reads them before running"
+  }
+ ],
+ "open_questions": [
+  "Stanford SST download URL timed out on 2026-12-05; is the Hugging Face mirror byte-identical to trainDevTestTrees_PTB.zip?",
+  "Figure 4 points are single runs except the baseline (46.3 plus or minus 2 sigma, sigma 0.7 on validation); how many seeds per HardKuma point?",
+  "Paper text says validation accuracy in Figure 4 but quotes test numbers (45.84, 42.22, 47.4 plus or minus 0.8) at about 40% selected; which selection rate gave 45.84 exactly?",
+  "Table 5 lists weight decay 1e-6 but the code default is 1e-5; which was used?",
+  "CPU time per epoch on this laptop is unmeasured."
+ ]
+}

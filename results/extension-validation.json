@@ -1,0 +1,196 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-test/per_sentence.jsonl": "60220462754a24e285f2a9751b99371416906fdd815283379c80c5fd97995ec4",
+  "results/extension-test/summary.json": "302754137b776f95ceb25a0829628ca4636e0e513135a387e57df00ca32c3f13",
+  "results/extension-test/analysis.json": "4ecf8bbed30627b7d560b19444469f5bbf1d9f317de75739448382e846fa107e",
+  "cache/datasets/sst-ptb-trees/test.txt": "6e54806dee95cf80cd918e7dfb3f6770f6df24bf826f289a4d1f709e1c8f6761"
+ },
+ "passed": false,
+ "checks": [
+  {
+   "name": "row count equals the 2210-sentence cohort",
+   "ok": true,
+   "detail": "2210 rows, 2210 in split"
+  },
+  {
+   "name": "every row has the 7 fields and 0/1 correctness",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selected counts within bounds (a permutation keeps the count, so perm non-neutral cannot exceed n_selected)",
+   "ok": false,
+   "detail": "31 of 2210 rows out of bounds"
+  },
+  {
+   "name": "own accuracy recomputed",
+   "ok": true,
+   "detail": "0.455656 vs 0.455656"
+  },
+  {
+   "name": "permuted accuracy recomputed",
+   "ok": true,
+   "detail": "0.361538 vs 0.361538"
+  },
+  {
+   "name": "primary endpoint (diff) recomputed in summary and analysis",
+   "ok": true,
+   "detail": "0.094118"
+  },
+  {
+   "name": "discordant pairs recomputed",
+   "ok": true,
+   "detail": "418 and 210"
+  },
+  {
+   "name": "exact McNemar p recomputed",
+   "ok": true,
+   "detail": "7.623e-17"
+  },
+  {
+   "name": "95% and 90% normal intervals recomputed (tol 1e-4)",
+   "ok": true,
+   "detail": "ci95 0.0722 to 0.1160"
+  },
+  {
+   "name": "verdict recomputed from PROTOCOL.md rules",
+   "ok": true,
+   "detail": "H1 supported"
+  },
+  {
+   "name": "discordant floor of 100 met",
+   "ok": true,
+   "detail": "628"
+  },
+  {
+   "name": "selection rate recomputed",
+   "ok": true,
+   "detail": "0.209504"
+  },
+  {
+   "name": "non-neutral shares recomputed",
+   "ok": true,
+   "detail": "0.012494"
+  },
+  {
+   "name": "mechanism verdict consistent with its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split sha256 matches PROTOCOL.md and the file on disk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "checkpoint sha256 matches PROTOCOL.md and the file on disk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split is test.txt and seed is 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "token totals equal the test split",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "label histogram equals the test split",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "row identity: label and n_tokens of row i equal test sentence i (PROTOCOL.md: file order)",
+   "ok": false,
+   "detail": "111 of 2210 rows match the file sentence at the same index"
+  },
+  {
+   "name": "diagnostic: rows match sentence mb[reverse_map[j]] (the misaligned order) rather than the sorted sentence",
+   "ok": true,
+   "detail": "2210 of 2210; informational, not a pass condition",
+   "informational": true
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: shift perm_correct by one row",
+   "rejected": true,
+   "new_failing_checks": [
+    "95% and 90% normal intervals recomputed (tol 1e-4)",
+    "discordant pairs recomputed",
+    "exact McNemar p recomputed"
+   ]
+  },
+  {
+   "name": "score change: one own_correct 0 to 1",
+   "rejected": true,
+   "new_failing_checks": [
+    "95% and 90% normal intervals recomputed (tol 1e-4)",
+    "discordant pairs recomputed",
+    "exact McNemar p recomputed",
+    "own accuracy recomputed",
+    "primary endpoint (diff) recomputed in summary and analysis"
+   ]
+  },
+  {
+   "name": "membership change: drop row 100",
+   "rejected": true,
+   "new_failing_checks": [
+    "label histogram equals the test split",
+    "non-neutral shares recomputed",
+    "own accuracy recomputed",
+    "permuted accuracy recomputed",
+    "primary endpoint (diff) recomputed in summary and analysis",
+    "row count equals the 2210-sentence cohort",
+    "selection rate recomputed",
+    "token totals equal the test split"
+   ]
+  },
+  {
+   "name": "label flip: one label 0 to 4",
+   "rejected": true,
+   "new_failing_checks": [
+    "label histogram equals the test split"
+   ]
+  },
+  {
+   "name": "summary diff edited by 0.001",
+   "rejected": true,
+   "new_failing_checks": [
+    "primary endpoint (diff) recomputed in summary and analysis"
+   ]
+  },
+  {
+   "name": "split hash replaced",
+   "rejected": true,
+   "new_failing_checks": [
+    "split sha256 matches PROTOCOL.md and the file on disk"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.09411764705882353,
+  "own_acc": 0.45565610859728506,
+  "perm_acc": 0.36153846153846153,
+  "discordant": [
+   418,
+   210
+  ],
+  "mcnemar_exact_p": 7.62345223655631e-17,
+  "ci95": [
+   0.0722371542034006,
+   0.11599813991424646
+  ],
+  "ci90": [
+   0.07575495458324039,
+   0.11248033953440667
+  ],
+  "verdict": "H1 supported",
+  "selection_rate_as_reported": 0.2095035962740243,
+  "nonneutral_share_diff_as_reported": 0.012494371904547497
+ }
+}

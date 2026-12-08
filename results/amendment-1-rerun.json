@@ -1,0 +1,48 @@
+{
+ "label": "clean rerun of AMENDMENT-1",
+ "environment": "existing locked venv (environment/uv.lock, torch 2.5.1, Python 3.12), no new build; env -i with PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1, HOME, XDG_CACHE_HOME and TORCH_HOME pointed at an empty temp folder; run 2026-12-05",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- /usr/bin/env -i PATH=/usr/bin:/bin HOME=<tmp> XDG_CACHE_HOME=<tmp> TORCH_HOME=<tmp> PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 <pkg>/environment/.venv/bin/python -B <pkg>/scripts/ext_eval_amend1.py <pkg>/results/runs/baseline-hardkuma-sel0.3-25ep/out/model.pt <root>/cache/datasets/sst-ptb-trees/test.txt <pkg>/results/amendment-1-rerun-seed7 7 --require-seal",
+  "/usr/bin/env -i PATH=/usr/bin:/bin HOME=<tmp> PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 <pkg>/environment/.venv/bin/python -B <pkg>/scripts/analyze.py <pkg>/results/amendment-1-rerun-seed7/per_sentence.jsonl <pkg>/results/amendment-1-rerun-seed7/analysis.json --require-seal",
+  "the same two commands with seed 8 and output <pkg>/results/amendment-1-test-seed8"
+ ],
+ "methods_rerun": [
+  "arm A (own gates) and arm B (permuted gates, the control) both come from each ext_eval_amend1.py run; analyze.py recomputes the endpoint and mechanism check"
+ ],
+ "compared": [
+  "results/amendment-1-rerun-seed7/{per_sentence.jsonl,summary.json,analysis.json} vs results/amendment-1-test (byte for byte)",
+  "results/amendment-1-test-seed8/analysis.json#/diff and #/verdict vs seed 7"
+ ],
+ "excluded_fields": [
+  "timings (none are written into the compared files)"
+ ],
+ "tolerances": {
+  "seed 7": "identical line for line (PROTOCOL.md Rerun tolerance)",
+  "seed 8": "diff within 2.0 points of seed 7 and same verdict class"
+ },
+ "results": {
+  "seed7_identical": {
+   "per_sentence.jsonl": true,
+   "summary.json": true,
+   "analysis.json": true
+  },
+  "seed7_sha256_per_sentence": "ad600736825658b37713ce06ba43b27acd0f5ed88bdda5748e2fb59c6a23d42d",
+  "seed7_diff": 0.09411764705882353,
+  "seed8_diff": 0.09909502262443438,
+  "seed8_minus_seed7_points": 0.4977,
+  "seed8_verdict": "H1 supported",
+  "seed8_discordant": [
+   426,
+   207
+  ],
+  "seed7_selection_rate": 0.2818063907558071,
+  "seed7_nonneutral_share_diff": 0.17305439330543934,
+  "seed8_nonneutral_share_diff": 0.17481171548117155,
+  "seed8_nonneutral_share_diff_ci95": [
+   0.16637594484591745,
+   0.1828522920203735
+  ]
+ },
+ "matched": true,
+ "differences": []
+}

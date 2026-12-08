@@ -1,0 +1,16 @@
+{
+ "n_sentences": 1101,
+ "own_acc": 0.4659400544959128,
+ "perm_acc": 0.3832879200726612,
+ "diff": 0.08265213442325159,
+ "discordant_own_only": 189,
+ "discordant_perm_only": 98,
+ "mcnemar_exact_p": 8.503942756201169e-08,
+ "selection_rate": 0.21312400112813762,
+ "own_nonneutral_share": 0.1603440670489634,
+ "perm_nonneutral_share": 0.15350683722981914,
+ "checkpoint_sha256": "55a0b047b9b7cbb09f1fb0ac29683252c04779d73d6968a8a53c0d2ed053c542",
+ "split_file": "dev.txt",
+ "split_sha256": "0e9336aed6e4730e19f58d00a77b3f0297efdb755f7b5e598c98a05e3f97ea40",
+ "seed": 7
+}

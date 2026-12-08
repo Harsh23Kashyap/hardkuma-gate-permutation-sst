@@ -1,0 +1,6 @@
+# Structural numbers shown on the page that are not measurements
+2019
+2013
+1284
+4.0
+60

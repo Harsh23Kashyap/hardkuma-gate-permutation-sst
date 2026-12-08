@@ -1,0 +1,239 @@
+device: cpu
+save_path            : ./results/runs/baseline-fulltext-25ep/out
+resume_snapshot      :           
+num_iterations       :        -25
+batch_size           :         25
+eval_batch_size      :         25
+embed_size           :        300
+proj_size            :        300
+hidden_size          :        150
+lr                   :     0.0002
+min_lr               :      1e-05
+lr_decay             :        0.5
+threshold            :     0.0001
+cooldown             :          5
+patience             :          5
+weight_decay         :      1e-05
+max_grad_norm        :        5.0
+model                : baseline  
+dist                 :           
+print_every          :        100
+eval_every           :         -1
+save_every           :         -1
+dropout              :        0.5
+layer                : lstm      
+fix_emb              :          1
+dependent_z          :          0
+sparsity             :        0.0
+coherence            :        0.0
+selection            :        1.0
+lasso                :        0.0
+lagrange_lr          :       0.01
+lagrange_alpha       :       0.99
+lambda_init          :     0.0001
+word_vectors         : ../../cache/datasets/glove-sst-filtered-bastings/glove.840B.300d.sst.txt
+Loading data
+train 8544
+dev 1101
+test 1101
+Set eval_every to 341
+Set num_iterations to 8525
+First train example: Example(tokens=['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.'], label=3, token_labels=[2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2])
+First train example tokens: ['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.']
+First train example label: 3
+Classifier #params: 543905
+Glorot init
+unchanged  embed.weight         torch.Size([20727, 300])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     classifier.output_layer.1.weight torch.Size([5, 300])
+zeros      classifier.output_layer.1.bias torch.Size([5])
+fixed word embeddings
+Baseline(
+  (embed): Embedding(20727, 300, padding_idx=1)
+  (classifier): Classifier(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (output_layer): Sequential(
+      (0): Dropout(p=0.5, inplace=False)
+      (1): Linear(in_features=300, out_features=5, bias=True)
+      (2): LogSoftmax(dim=-1)
+    )
+  )
+  (criterion): NLLLoss()
+)
+embed.weight             [20727, 300] requires_grad=False
+classifier.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+classifier.output_layer.1.weight [5, 300]     requires_grad=True
+classifier.output_layer.1.bias [5]          requires_grad=True
+
+Total parameters: 6762005
+
+Shuffling training data
+Epoch 0 Iter 100 time=0m loss=1.5972 
+Epoch 0 Iter 200 time=0m loss=1.5589 
+Epoch 0 Iter 300 time=0m loss=1.5517 
+# epoch 0 iter 341: dev loss 1.4554 acc 0.3778
+Shuffling training data
+Epoch 1 Iter 400 time=0m loss=1.4835 
+Epoch 1 Iter 500 time=0m loss=1.4363 
+Epoch 1 Iter 600 time=0m loss=1.4030 
+# epoch 1 iter 682: dev loss 1.3302 acc 0.3996
+Shuffling training data
+Epoch 2 Iter 700 time=0m loss=1.3682 
+Epoch 2 Iter 800 time=0m loss=1.3580 
+Epoch 2 Iter 900 time=0m loss=1.3398 
+Epoch 2 Iter 1000 time=0m loss=1.3491 
+# epoch 2 iter 1023: dev loss 1.3301 acc 0.4142
+Shuffling training data
+Epoch 3 Iter 1100 time=0m loss=1.3378 
+Epoch 3 Iter 1200 time=0m loss=1.3168 
+Epoch 3 Iter 1300 time=0m loss=1.3183 
+# epoch 3 iter 1364: dev loss 1.3329 acc 0.4242
+***highscore*** 1.3329
+Shuffling training data
+Epoch 4 Iter 1400 time=0m loss=1.2951 
+Epoch 4 Iter 1500 time=0m loss=1.2960 
+Epoch 4 Iter 1600 time=0m loss=1.2983 
+Epoch 4 Iter 1700 time=0m loss=1.2859 
+# epoch 4 iter 1705: dev loss 1.3777 acc 0.3969
+Shuffling training data
+Epoch 5 Iter 1800 time=0m loss=1.2964 
+Epoch 5 Iter 1900 time=0m loss=1.2982 
+Epoch 5 Iter 2000 time=0m loss=1.2712 
+# epoch 5 iter 2046: dev loss 1.3268 acc 0.4223
+***highscore*** 1.3268
+Shuffling training data
+Epoch 6 Iter 2100 time=0m loss=1.2791 
+Epoch 6 Iter 2200 time=0m loss=1.2605 
+Epoch 6 Iter 2300 time=0m loss=1.2753 
+# epoch 6 iter 2387: dev loss 1.3547 acc 0.4178
+Shuffling training data
+Epoch 7 Iter 2400 time=0m loss=1.2595 
+Epoch 7 Iter 2500 time=0m loss=1.2543 
+Epoch 7 Iter 2600 time=0m loss=1.2604 
+Epoch 7 Iter 2700 time=0m loss=1.2540 
+# epoch 7 iter 2728: dev loss 1.3306 acc 0.4305
+Shuffling training data
+Epoch 8 Iter 2800 time=0m loss=1.2477 
+Epoch 8 Iter 2900 time=0m loss=1.2308 
+Epoch 8 Iter 3000 time=0m loss=1.2564 
+# epoch 8 iter 3069: dev loss 1.3452 acc 0.4423
+Shuffling training data
+Epoch 9 Iter 3100 time=1m loss=1.2233 
+Epoch 9 Iter 3200 time=1m loss=1.2301 
+Epoch 9 Iter 3300 time=1m loss=1.2363 
+Epoch 9 Iter 3400 time=1m loss=1.2151 
+# epoch 9 iter 3410: dev loss 1.3143 acc 0.4405
+***highscore*** 1.3143
+Shuffling training data
+Epoch 10 Iter 3500 time=1m loss=1.2085 
+Epoch 10 Iter 3600 time=1m loss=1.2163 
+Epoch 10 Iter 3700 time=1m loss=1.2091 
+# epoch 10 iter 3751: dev loss 1.3110 acc 0.4387
+***highscore*** 1.3110
+Shuffling training data
+Epoch 11 Iter 3800 time=1m loss=1.2101 
+Epoch 11 Iter 3900 time=1m loss=1.2208 
+Epoch 11 Iter 4000 time=1m loss=1.2198 
+# epoch 11 iter 4092: dev loss 1.3265 acc 0.4351
+Epoch 12 Iter 4100 time=1m loss=1.2021 
+Shuffling training data
+Epoch 12 Iter 4200 time=1m loss=1.1899 
+Epoch 12 Iter 4300 time=1m loss=1.1901 
+Epoch 12 Iter 4400 time=1m loss=1.1946 
+# epoch 12 iter 4433: dev loss 1.2842 acc 0.4523
+***highscore*** 1.2842
+Shuffling training data
+Epoch 13 Iter 4500 time=1m loss=1.1900 
+Epoch 13 Iter 4600 time=1m loss=1.1939 
+Epoch 13 Iter 4700 time=1m loss=1.1606 
+# epoch 13 iter 4774: dev loss 1.2913 acc 0.4396
+Shuffling training data
+Epoch 14 Iter 4800 time=1m loss=1.1679 
+Epoch 14 Iter 4900 time=1m loss=1.1887 
+Epoch 14 Iter 5000 time=1m loss=1.1657 
+Epoch 14 Iter 5100 time=1m loss=1.1702 
+# epoch 14 iter 5115: dev loss 1.2901 acc 0.4450
+Shuffling training data
+Epoch 15 Iter 5200 time=1m loss=1.1639 
+Epoch 15 Iter 5300 time=1m loss=1.1299 
+Epoch 15 Iter 5400 time=1m loss=1.1576 
+# epoch 15 iter 5456: dev loss 1.3097 acc 0.4242
+Shuffling training data
+Epoch 16 Iter 5500 time=1m loss=1.1735 
+Epoch 16 Iter 5600 time=1m loss=1.1431 
+Epoch 16 Iter 5700 time=1m loss=1.1583 
+# epoch 16 iter 5797: dev loss 1.3137 acc 0.4205
+Epoch 17 Iter 5800 time=1m loss=1.1475 
+Shuffling training data
+Epoch 17 Iter 5900 time=2m loss=1.1334 
+Epoch 17 Iter 6000 time=2m loss=1.1249 
+Epoch 17 Iter 6100 time=2m loss=1.1328 
+# epoch 17 iter 6138: dev loss 1.3141 acc 0.4378
+Shuffling training data
+Epoch 18 Iter 6200 time=2m loss=1.1347 
+Epoch 18 Iter 6300 time=2m loss=1.0917 
+Epoch 18 Iter 6400 time=2m loss=1.1321 
+# epoch 18 iter 6479: dev loss 1.2964 acc 0.4305
+Shuffling training data
+Epoch 19 Iter 6500 time=2m loss=1.1417 
+Epoch 19 Iter 6600 time=2m loss=1.0960 
+Epoch 19 Iter 6700 time=2m loss=1.0984 
+Epoch 19 Iter 6800 time=2m loss=1.0949 
+# epoch 19 iter 6820: dev loss 1.3383 acc 0.4260
+Shuffling training data
+Epoch 20 Iter 6900 time=2m loss=1.1234 
+Epoch 20 Iter 7000 time=2m loss=1.0761 
+Epoch 20 Iter 7100 time=2m loss=1.0896 
+# epoch 20 iter 7161: dev loss 1.3381 acc 0.4205
+Shuffling training data
+Epoch 21 Iter 7200 time=2m loss=1.0709 
+Epoch 21 Iter 7300 time=2m loss=1.0714 
+Epoch 21 Iter 7400 time=2m loss=1.0965 
+Epoch 21 Iter 7500 time=2m loss=1.0622 
+# epoch 21 iter 7502: dev loss 1.3726 acc 0.4269
+Shuffling training data
+Epoch 22 Iter 7600 time=2m loss=1.0965 
+Epoch 22 Iter 7700 time=2m loss=1.0409 
+Epoch 22 Iter 7800 time=2m loss=1.0809 
+# epoch 22 iter 7843: dev loss 1.3366 acc 0.4405
+Shuffling training data
+Epoch 23 Iter 7900 time=2m loss=1.0794 
+Epoch 23 Iter 8000 time=2m loss=1.0566 
+Epoch 23 Iter 8100 time=2m loss=1.0808 
+# epoch 23 iter 8184: dev loss 1.3604 acc 0.4305
+Epoch 24 Iter 8200 time=2m loss=1.0580 
+Shuffling training data
+Epoch 24 Iter 8300 time=2m loss=1.0675 
+Epoch 24 Iter 8400 time=2m loss=1.0509 
+Epoch 24 Iter 8500 time=2m loss=1.0750 
+# epoch 24 iter 8525: dev loss 1.3642 acc 0.4360
+# Done training
+# Loading best model
+# Evaluating
+best model iter 4433: dev loss 1.2842 acc 0.4523 test loss 1.2842 acc 0.4523
+test loss 1.2841883654153994
+test acc 0.4523160762938671
+
+--- stderr ---
+./environment/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(

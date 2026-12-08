@@ -1,0 +1,7 @@
+# Sources
+
+- Paper: Jasmijn Bastings, Wilker Aziz, Ivan Titov. "Interpretable Neural Predictions with Differentiable Binary Variables." ACL 2019, pages 2963 to 2977. https://aclanthology.org/P19-1284.pdf (15 pages, sha256 7e53760688f7295a438748d41124148f1e4d2423fe86c7fe327ceb193e31b99f). Used for the method, the SST evaluation and the reported numbers. Copy kept in the shared cache (cache/papers/bastings2019.pdf).
+- Code: https://github.com/bastings/interpretable_predictions, commit fef61833bd22205dc2d4f77e2c0ed3f40cbe8ea6, MIT License. Used for the SST training path. Shallow clone in the shared cache (cache/repos/interpretable_predictions).
+- Data: Stanford Sentiment Treebank, https://nlp.stanford.edu/sentiment/trainDevTestTrees_PTB.zip (Socher et al. 2013). No explicit license on the download page; not yet downloaded (URL timed out on 2026-12-05). Possible mirror: https://huggingface.co/datasets/stanfordnlp/sst (not yet checked for the PTB tree files).
+- Embeddings: filtered GloVe 840B 300d for SST, https://gist.github.com/bastings/b094de2813da58056a05e8e7950d4ad1 (revision 3fbd3976199c2b88de2ae62afc0ecc6f15e6f7ce); GloVe itself is released under the Public Domain Dedication and License (https://nlp.stanford.edu/projects/glove/). Not yet downloaded.
+- Candidate considered and rejected: Lindemann, Koller, Titov. "Compositional Generalization without Trees using Multiset Tagging and Latent Permutations." ACL 2023. https://aclanthology.org/2023.acl-long.810/ ; code https://github.com/namednil/multiset-perm (no LICENSE file found).

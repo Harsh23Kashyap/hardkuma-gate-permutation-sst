@@ -1,0 +1,10 @@
+{
+ "superseded": [
+  {
+   "record": "extension-validation.json",
+   "superseded_by": "amendment-1-validation.json",
+   "amendment": "AMENDMENT-1.md",
+   "reason": "scripts/ext_eval.py paired tensor row j with mb[reverse_map[j]] instead of the sentence i with reverse_map[i] == j; per-row label and n_tokens, the selection rate and the mechanism check were wrong (111 of 2210 rows matched their file sentence, 31 of 2210 out of bounds). Primary endpoint totals were unaffected and recomputed equal. AMENDMENT-1 fixes the pairing in scripts/ext_eval_amend1.py; the amended run results/amendment-1-test passes the same validator with all 6 corruption tests rejected."
+  }
+ ]
+}

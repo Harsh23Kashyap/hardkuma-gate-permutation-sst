@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T23:06:54+0530",
+ "files": {
+  "PROTOCOL.md": "8d5c9ea5cff131358dd6cf759149ffe7fdf46fddb62964eb04291b2632d9ba53",
+  "environment/pyproject.toml": "1ce5674284fb0ca18980fdd3065b6d4b116d18f40f0d58cfdaf803e022eb86e6",
+  "environment/uv.lock": "8a7dcc56bd3488364be1fb3bda14fe0831f720fc85c530e2434d6ba34cc7262b",
+  "results/runs/baseline-hardkuma-sel0.3-25ep/out/model.pt": "55a0b047b9b7cbb09f1fb0ac29683252c04779d73d6968a8a53c0d2ed053c542",
+  "scripts/analyze.py": "1f7b92fc136867f017b769cc6b5a662d8f4893628c8a411b9f36fb5f073953ea",
+  "scripts/ext_eval.py": "d601519e9593c0a3a39a239309366b4873661c19bde9ff108f6cedf2dcf75430",
+  "scripts/run_upstream.py": "08b657f57a01e16ef1a71fdd809abd4015637f2d2bcb8b01abd8970d3860c532",
+  "tests/test_analyze.py": "da0f93513f7f898098b69f8b44581ca812fb2ae1d296a3e0e7b7976d596aca6d",
+  "tests/test_ext_eval.py": "7f7adbec80c47fc28b94b59a54378284ec4d3bffa8a37691a670c34ad9639336"
+ }
+}

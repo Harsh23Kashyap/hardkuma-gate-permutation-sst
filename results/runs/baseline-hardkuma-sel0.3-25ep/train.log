@@ -1,0 +1,298 @@
+device: cpu
+save_path            : ./results/runs/baseline-hardkuma-sel0.3-25ep/out
+resume_snapshot      :           
+num_iterations       :        -25
+batch_size           :         25
+eval_batch_size      :         25
+embed_size           :        300
+proj_size            :        300
+hidden_size          :        150
+lr                   :     0.0002
+min_lr               :      1e-05
+lr_decay             :        0.5
+threshold            :     0.0001
+cooldown             :          5
+patience             :          5
+weight_decay         :      1e-05
+max_grad_norm        :        5.0
+model                : latent    
+dist                 :           
+print_every          :        100
+eval_every           :         -1
+save_every           :         -1
+dropout              :        0.5
+layer                : lstm      
+fix_emb              :          1
+dependent_z          :          0
+sparsity             :        0.0
+coherence            :        0.0
+selection            :        0.3
+lasso                :        0.0
+lagrange_lr          :       0.01
+lagrange_alpha       :       0.99
+lambda_init          :     0.0001
+word_vectors         : ../../cache/datasets/glove-sst-filtered-bastings/glove.840B.300d.sst.txt
+Loading data
+train 8544
+dev 1101
+test 1101
+Set eval_every to 341
+Set num_iterations to 8525
+First train example: Example(tokens=['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.'], label=3, token_labels=[2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2])
+First train example tokens: ['It', "'s", 'a', 'lovely', 'film', 'with', 'lovely', 'performances', 'by', 'Buy', 'and', 'Accorsi', '.']
+First train example label: 3
+Classifier #params: 543905
+IndependentLatentModel #params: 543002
+Glorot init
+unchanged  embed.weight         torch.Size([20727, 300])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   classifier.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   classifier.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      classifier.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      classifier.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     classifier.output_layer.1.weight torch.Size([5, 300])
+zeros      classifier.output_layer.1.bias torch.Size([5])
+xavier_n   latent_model.enc_layer.lstm.weight_ih_l0 torch.Size([600, 300])
+xavier_n   latent_model.enc_layer.lstm.weight_hh_l0 torch.Size([600, 150])
+zeros      latent_model.enc_layer.lstm.bias_ih_l0 torch.Size([600])
+zeros      latent_model.enc_layer.lstm.bias_hh_l0 torch.Size([600])
+xavier_n   latent_model.enc_layer.lstm.weight_ih_l0_reverse torch.Size([600, 300])
+xavier_n   latent_model.enc_layer.lstm.weight_hh_l0_reverse torch.Size([600, 150])
+zeros      latent_model.enc_layer.lstm.bias_ih_l0_reverse torch.Size([600])
+zeros      latent_model.enc_layer.lstm.bias_hh_l0_reverse torch.Size([600])
+xavier     latent_model.z_layer.layer_a.0.weight torch.Size([1, 300])
+zeros      latent_model.z_layer.layer_a.0.bias torch.Size([1])
+xavier     latent_model.z_layer.layer_b.0.weight torch.Size([1, 300])
+zeros      latent_model.z_layer.layer_b.0.bias torch.Size([1])
+fixed word embeddings
+LatentRationaleModel(
+  (embed): Embedding(20727, 300, padding_idx=1)
+  (classifier): Classifier(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (output_layer): Sequential(
+      (0): Dropout(p=0.5, inplace=False)
+      (1): Linear(in_features=300, out_features=5, bias=True)
+      (2): LogSoftmax(dim=-1)
+    )
+  )
+  (latent_model): IndependentLatentModel(
+    (embed_layer): Sequential(
+      (0): Embedding(20727, 300, padding_idx=1)
+      (1): Dropout(p=0.5, inplace=False)
+    )
+    (enc_layer): LSTMEncoder(
+      (lstm): LSTM(300, 150, batch_first=True, bidirectional=True)
+    )
+    (z_layer): KumaGate(
+      (layer_a): Sequential(
+        (0): Linear(in_features=300, out_features=1, bias=True)
+        (1): Softplus(beta=1.0, threshold=20.0)
+      )
+      (layer_b): Sequential(
+        (0): Linear(in_features=300, out_features=1, bias=True)
+        (1): Softplus(beta=1.0, threshold=20.0)
+      )
+    )
+  )
+  (criterion): NLLLoss()
+)
+embed.weight             [20727, 300] requires_grad=False
+classifier.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+classifier.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+classifier.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+classifier.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+classifier.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+classifier.output_layer.1.weight [5, 300]     requires_grad=True
+classifier.output_layer.1.bias [5]          requires_grad=True
+latent_model.enc_layer.lstm.weight_ih_l0 [600, 300]   requires_grad=True
+latent_model.enc_layer.lstm.weight_hh_l0 [600, 150]   requires_grad=True
+latent_model.enc_layer.lstm.bias_ih_l0 [600]        requires_grad=True
+latent_model.enc_layer.lstm.bias_hh_l0 [600]        requires_grad=True
+latent_model.enc_layer.lstm.weight_ih_l0_reverse [600, 300]   requires_grad=True
+latent_model.enc_layer.lstm.weight_hh_l0_reverse [600, 150]   requires_grad=True
+latent_model.enc_layer.lstm.bias_ih_l0_reverse [600]        requires_grad=True
+latent_model.enc_layer.lstm.bias_hh_l0_reverse [600]        requires_grad=True
+latent_model.z_layer.layer_a.0.weight [1, 300]     requires_grad=True
+latent_model.z_layer.layer_a.0.bias [1]          requires_grad=True
+latent_model.z_layer.layer_b.0.weight [1, 300]     requires_grad=True
+latent_model.z_layer.layer_b.0.bias [1]          requires_grad=True
+
+Total parameters: 7305007
+
+Shuffling training data
+Epoch 0 Iter 100 time=0m loss=1.5835 ce 1.6526 cost0_l0 0.8857 target0 0.3000 c0_hat 0.5857 c0 0.3551 lambda0 0.0001 lagrangian0 0.0001 a 0.7362 b 0.7313 p0 0.1150 pc 0.7389 p1 0.1460 selected 0.8850
+Epoch 0 Iter 200 time=0m loss=1.5698 ce 1.4798 cost0_l0 0.8999 target0 0.3000 c0_hat 0.5999 c0 0.4970 lambda0 0.0002 lagrangian0 0.0001 a 0.8165 b 0.8292 p0 0.1105 pc 0.7844 p1 0.1051 selected 0.8895
+Epoch 0 Iter 300 time=0m loss=1.5441 ce 1.5083 cost0_l0 0.9637 target0 0.3000 c0_hat 0.6637 c0 0.5863 lambda0 0.0003 lagrangian0 0.0002 a 0.9586 b 0.7091 p0 0.0281 pc 0.7653 p1 0.2066 selected 0.9719
+# epoch 0 iter 341: dev loss 1.4326 ce 1.4323 cost0_l0 0.9921 target0 0.3000 c0_hat 0.6921 c0 0.6321 lambda0 0.0005 lagrangian0 0.0003 a 1.4375 b 0.6461 acc 0.3678 p0 0.0000 pc 0.9341 p1 0.0659 selected 1.0000
+Shuffling training data
+Epoch 1 Iter 400 time=0m loss=1.4775 ce 1.3997 cost0_l0 0.9968 target0 0.3000 c0_hat 0.6968 c0 0.6655 lambda0 0.0008 lagrangian0 0.0006 a 1.7302 b 0.5934 p0 0.0035 pc 0.5312 p1 0.4653 selected 0.9965
+Epoch 1 Iter 500 time=0m loss=1.4110 ce 1.4273 cost0_l0 0.9975 target0 0.3000 c0_hat 0.6975 c0 0.6852 lambda0 0.0016 lagrangian0 0.0011 a 2.1256 b 0.5505 p0 0.0037 pc 0.4132 p1 0.5832 selected 0.9963
+Epoch 1 Iter 600 time=0m loss=1.3782 ce 1.3803 cost0_l0 0.9985 target0 0.3000 c0_hat 0.6985 c0 0.6934 lambda0 0.0032 lagrangian0 0.0022 a 2.2828 b 0.5376 p0 0.0000 pc 0.3980 p1 0.6020 selected 1.0000
+# epoch 1 iter 682: dev loss 1.3177 ce 1.3131 cost0_l0 0.9991 target0 0.3000 c0_hat 0.6991 c0 0.6967 lambda0 0.0067 lagrangian0 0.0047 a 2.3471 b 0.6206 acc 0.4205 p0 0.0000 pc 0.4667 p1 0.5333 selected 1.0000
+Shuffling training data
+Epoch 2 Iter 700 time=0m loss=1.3483 ce 1.2047 cost0_l0 0.9979 target0 0.3000 c0_hat 0.6979 c0 0.6974 lambda0 0.0088 lagrangian0 0.0062 a 1.8888 b 0.6914 p0 0.0023 pc 0.5581 p1 0.4395 selected 0.9977
+Epoch 2 Iter 800 time=0m loss=1.3788 ce 1.3991 cost0_l0 0.9971 target0 0.3000 c0_hat 0.6971 c0 0.6972 lambda0 0.0177 lagrangian0 0.0124 a 1.7242 b 0.9114 p0 0.0000 pc 0.7783 p1 0.2217 selected 1.0000
+Epoch 2 Iter 900 time=0m loss=1.3338 ce 1.5837 cost0_l0 0.9982 target0 0.3000 c0_hat 0.6982 c0 0.6979 lambda0 0.0356 lagrangian0 0.0248 a 2.3894 b 0.9304 p0 0.0000 pc 0.7395 p1 0.2605 selected 1.0000
+Epoch 2 Iter 1000 time=0m loss=1.3775 ce 1.4805 cost0_l0 0.9992 target0 0.3000 c0_hat 0.6992 c0 0.6986 lambda0 0.0715 lagrangian0 0.0500 a 2.2544 b 0.9192 p0 0.0000 pc 0.6772 p1 0.3228 selected 1.0000
+# epoch 2 iter 1023: dev loss 1.3787 ce 1.3097 cost0_l0 0.9992 target0 0.3000 c0_hat 0.6992 c0 0.6987 lambda0 0.0987 lagrangian0 0.0690 a 2.5980 b 1.1316 acc 0.4332 p0 0.0000 pc 0.8144 p1 0.1856 selected 1.0000
+Shuffling training data
+Epoch 3 Iter 1100 time=0m loss=1.4123 ce 1.3078 cost0_l0 0.9937 target0 0.3000 c0_hat 0.6937 c0 0.6957 lambda0 0.1969 lagrangian0 0.1366 a 2.0110 b 1.2617 p0 0.0040 pc 0.8317 p1 0.1643 selected 0.9960
+Epoch 3 Iter 1200 time=0m loss=1.5165 ce 1.2766 cost0_l0 0.2662 target0 0.3000 c0_hat -0.0338 c0 0.4634 lambda0 0.3739 lagrangian0 -0.0126 a 0.4143 b 1.2131 p0 0.7982 pc 0.1279 p1 0.0739 selected 0.2018
+Epoch 3 Iter 1300 time=0m loss=1.4936 ce 1.3694 cost0_l0 0.1815 target0 0.3000 c0_hat -0.1185 c0 0.1120 lambda0 0.4869 lagrangian0 -0.0577 a 0.2940 b 1.0698 p0 0.8491 pc 0.0698 p1 0.0811 selected 0.1509
+# epoch 3 iter 1364: dev loss 1.3752 ce 1.3937 cost0_l0 0.1197 target0 0.3000 c0_hat -0.1803 c0 -0.0370 lambda0 0.5016 lagrangian0 -0.0904 a 0.3395 b 1.3324 acc 0.3724 p0 0.9265 pc 0.0072 p1 0.0663 selected 0.0735
+***highscore*** 1.3752
+Shuffling training data
+Epoch 4 Iter 1400 time=0m loss=1.3969 ce 1.4771 cost0_l0 0.0989 target0 0.3000 c0_hat -0.2011 c0 -0.1028 lambda0 0.4810 lagrangian0 -0.0967 a 0.3344 b 1.5535 p0 0.9406 pc 0.0249 p1 0.0345 selected 0.0594
+Epoch 4 Iter 1500 time=0m loss=1.2941 ce 1.4464 cost0_l0 0.1692 target0 0.3000 c0_hat -0.1308 c0 -0.1075 lambda0 0.4305 lagrangian0 -0.0563 a 0.3360 b 1.1074 p0 0.8663 pc 0.0479 p1 0.0858 selected 0.1337
+Epoch 4 Iter 1600 time=0m loss=1.3229 ce 1.4622 cost0_l0 0.1225 target0 0.3000 c0_hat -0.1775 c0 -0.1283 lambda0 0.3828 lagrangian0 -0.0680 a 0.3233 b 1.6199 p0 0.8927 pc 0.0494 p1 0.0579 selected 0.1073
+Epoch 4 Iter 1700 time=1m loss=1.3046 ce 1.2581 cost0_l0 0.2969 target0 0.3000 c0_hat -0.0031 c0 -0.1253 lambda0 0.3354 lagrangian0 -0.0010 a 0.3692 b 1.1409 p0 0.7428 pc 0.0909 p1 0.1663 selected 0.2572
+# epoch 4 iter 1705: dev loss 1.2875 ce 1.3229 cost0_l0 0.2322 target0 0.3000 c0_hat -0.0678 c0 -0.1090 lambda0 0.3250 lagrangian0 -0.0219 a 0.3606 b 1.1440 acc 0.4087 p0 0.8140 pc 0.0069 p1 0.1791 selected 0.1860
+***highscore*** 1.2875
+Shuffling training data
+Epoch 5 Iter 1800 time=1m loss=1.3012 ce 1.2732 cost0_l0 0.1534 target0 0.3000 c0_hat -0.1466 c0 -0.1208 lambda0 0.2861 lagrangian0 -0.0419 a 0.3787 b 1.5565 p0 0.8739 pc 0.0491 p1 0.0769 selected 0.1261
+Epoch 5 Iter 1900 time=1m loss=1.2922 ce 1.4577 cost0_l0 0.1879 target0 0.3000 c0_hat -0.1121 c0 -0.1066 lambda0 0.2553 lagrangian0 -0.0286 a 0.3394 b 1.6489 p0 0.8344 pc 0.0488 p1 0.1168 selected 0.1656
+Epoch 5 Iter 2000 time=1m loss=1.3006 ce 1.5123 cost0_l0 0.2033 target0 0.3000 c0_hat -0.0967 c0 -0.1078 lambda0 0.2306 lagrangian0 -0.0223 a 0.3413 b 1.5659 p0 0.8004 pc 0.0786 p1 0.1210 selected 0.1996
+# epoch 5 iter 2046: dev loss 1.3530 ce 1.3822 cost0_l0 0.0942 target0 0.3000 c0_hat -0.2058 c0 -0.1377 lambda0 0.2123 lagrangian0 -0.0436 a 0.3426 b 2.2466 acc 0.3960 p0 0.9422 pc 0.0067 p1 0.0511 selected 0.0578
+Shuffling training data
+Epoch 6 Iter 2100 time=1m loss=1.3263 ce 1.1209 cost0_l0 0.1450 target0 0.3000 c0_hat -0.1550 c0 -0.1690 lambda0 0.1880 lagrangian0 -0.0291 a 0.4231 b 1.4946 p0 0.8735 pc 0.0492 p1 0.0773 selected 0.1265
+Epoch 6 Iter 2200 time=1m loss=1.2882 ce 1.0609 cost0_l0 0.2894 target0 0.3000 c0_hat -0.0106 c0 -0.0632 lambda0 0.1681 lagrangian0 -0.0018 a 0.4536 b 0.9772 p0 0.6939 pc 0.0951 p1 0.2110 selected 0.3061
+Epoch 6 Iter 2300 time=1m loss=1.3021 ce 1.2526 cost0_l0 0.2558 target0 0.3000 c0_hat -0.0442 c0 -0.0401 lambda0 0.1602 lagrangian0 -0.0071 a 0.3729 b 1.2663 p0 0.7376 pc 0.0922 p1 0.1702 selected 0.2624
+# epoch 6 iter 2387: dev loss 1.2921 ce 1.2946 cost0_l0 0.2745 target0 0.3000 c0_hat -0.0255 c0 -0.0160 lambda0 0.1557 lagrangian0 -0.0040 a 0.4017 b 1.2628 acc 0.4287 p0 0.7728 pc 0.0153 p1 0.2119 selected 0.2272
+Shuffling training data
+Epoch 7 Iter 2400 time=1m loss=1.2827 ce 1.1803 cost0_l0 0.3324 target0 0.3000 c0_hat 0.0324 c0 -0.0231 lambda0 0.1546 lagrangian0 0.0050 a 0.4468 b 1.0707 p0 0.6919 pc 0.0775 p1 0.2306 selected 0.3081
+Epoch 7 Iter 2500 time=1m loss=1.2706 ce 1.5853 cost0_l0 0.2844 target0 0.3000 c0_hat -0.0156 c0 0.0079 lambda0 0.1554 lagrangian0 -0.0024 a 0.4401 b 1.2225 p0 0.7605 pc 0.0698 p1 0.1698 selected 0.2395
+Epoch 7 Iter 2600 time=1m loss=1.2887 ce 1.4800 cost0_l0 0.3363 target0 0.3000 c0_hat 0.0363 c0 -0.0346 lambda0 0.1518 lagrangian0 0.0055 a 0.4362 b 1.0577 p0 0.6920 pc 0.0782 p1 0.2299 selected 0.3080
+Epoch 7 Iter 2700 time=1m loss=1.2823 ce 1.2271 cost0_l0 0.2233 target0 0.3000 c0_hat -0.0767 c0 -0.0517 lambda0 0.1462 lagrangian0 -0.0112 a 0.3936 b 1.3298 p0 0.7867 pc 0.0563 p1 0.1569 selected 0.2133
+# epoch 7 iter 2728: dev loss 1.2928 ce 1.2992 cost0_l0 0.2481 target0 0.3000 c0_hat -0.0519 c0 -0.0448 lambda0 0.1427 lagrangian0 -0.0074 a 0.3944 b 1.3449 acc 0.4233 p0 0.8010 pc 0.0151 p1 0.1839 selected 0.1990
+Shuffling training data
+Epoch 8 Iter 2800 time=1m loss=1.2811 ce 1.4364 cost0_l0 0.3157 target0 0.3000 c0_hat 0.0157 c0 -0.0324 lambda0 0.1362 lagrangian0 0.0021 a 0.4239 b 1.0657 p0 0.6583 pc 0.1079 p1 0.2338 selected 0.3417
+Epoch 8 Iter 2900 time=1m loss=1.2625 ce 1.4057 cost0_l0 0.2944 target0 0.3000 c0_hat -0.0056 c0 0.0217 lambda0 0.1377 lagrangian0 -0.0008 a 0.3817 b 1.4114 p0 0.7360 pc 0.0720 p1 0.1920 selected 0.2640
+Epoch 8 Iter 3000 time=1m loss=1.2648 ce 1.0328 cost0_l0 0.3182 target0 0.3000 c0_hat 0.0182 c0 -0.0174 lambda0 0.1379 lagrangian0 0.0025 a 0.4500 b 1.1282 p0 0.7151 pc 0.0830 p1 0.2019 selected 0.2849
+# epoch 8 iter 3069: dev loss 1.3034 ce 1.3098 cost0_l0 0.1753 target0 0.3000 c0_hat -0.1247 c0 -0.0479 lambda0 0.1342 lagrangian0 -0.0167 a 0.3771 b 1.9066 acc 0.4169 p0 0.8698 pc 0.0154 p1 0.1148 selected 0.1302
+Shuffling training data
+Epoch 9 Iter 3100 time=1m loss=1.2801 ce 1.2256 cost0_l0 0.2169 target0 0.3000 c0_hat -0.0831 c0 -0.0820 lambda0 0.1294 lagrangian0 -0.0108 a 0.3960 b 1.7600 p0 0.8229 pc 0.0432 p1 0.1339 selected 0.1771
+Epoch 9 Iter 3200 time=1m loss=1.2390 ce 1.2079 cost0_l0 0.4403 target0 0.3000 c0_hat 0.1403 c0 -0.0389 lambda0 0.1213 lagrangian0 0.0170 a 0.5531 b 0.9958 p0 0.6250 pc 0.1352 p1 0.2398 selected 0.3750
+Epoch 9 Iter 3300 time=1m loss=1.2739 ce 1.3504 cost0_l0 0.2610 target0 0.3000 c0_hat -0.0390 c0 -0.0153 lambda0 0.1192 lagrangian0 -0.0047 a 0.4039 b 1.5596 p0 0.7805 pc 0.0656 p1 0.1538 selected 0.2195
+Epoch 9 Iter 3400 time=1m loss=1.2472 ce 1.2155 cost0_l0 0.2599 target0 0.3000 c0_hat -0.0401 c0 -0.0500 lambda0 0.1149 lagrangian0 -0.0046 a 0.4277 b 1.5001 p0 0.7766 pc 0.0779 p1 0.1455 selected 0.2234
+# epoch 9 iter 3410: dev loss 1.2811 ce 1.2862 cost0_l0 0.2498 target0 0.3000 c0_hat -0.0502 c0 -0.0458 lambda0 0.1131 lagrangian0 -0.0057 a 0.4123 b 1.4900 acc 0.4314 p0 0.7955 pc 0.0226 p1 0.1819 selected 0.2045
+***highscore*** 1.2811
+Shuffling training data
+Epoch 10 Iter 3500 time=1m loss=1.2339 ce 1.1232 cost0_l0 0.2962 target0 0.3000 c0_hat -0.0038 c0 -0.0222 lambda0 0.1085 lagrangian0 -0.0004 a 0.4626 b 1.3035 p0 0.7583 pc 0.0764 p1 0.1653 selected 0.2417
+Epoch 10 Iter 3600 time=1m loss=1.2645 ce 1.2709 cost0_l0 0.3458 target0 0.3000 c0_hat 0.0458 c0 0.0198 lambda0 0.1084 lagrangian0 0.0050 a 0.5104 b 1.0670 p0 0.6561 pc 0.1146 p1 0.2293 selected 0.3439
+Epoch 10 Iter 3700 time=1m loss=1.2402 ce 1.0680 cost0_l0 0.2574 target0 0.3000 c0_hat -0.0426 c0 0.0301 lambda0 0.1117 lagrangian0 -0.0048 a 0.4314 b 1.5106 p0 0.7510 pc 0.0774 p1 0.1715 selected 0.2490
+# epoch 10 iter 3751: dev loss 1.3085 ce 1.3046 cost0_l0 0.3237 target0 0.3000 c0_hat 0.0237 c0 0.0343 lambda0 0.1144 lagrangian0 0.0027 a 0.4956 b 1.3555 acc 0.4269 p0 0.7172 pc 0.0540 p1 0.2288 selected 0.2828
+Shuffling training data
+Epoch 11 Iter 3800 time=1m loss=1.2534 ce 0.9822 cost0_l0 0.3698 target0 0.3000 c0_hat 0.0698 c0 0.0277 lambda0 0.1168 lagrangian0 0.0082 a 0.5222 b 1.2582 p0 0.6413 pc 0.1143 p1 0.2444 selected 0.3587
+Epoch 11 Iter 3900 time=2m loss=1.2371 ce 1.3678 cost0_l0 0.2989 target0 0.3000 c0_hat -0.0011 c0 0.0325 lambda0 0.1210 lagrangian0 -0.0001 a 0.4641 b 1.5356 p0 0.7203 pc 0.0881 p1 0.1916 selected 0.2797
+Epoch 11 Iter 4000 time=2m loss=1.2634 ce 1.2884 cost0_l0 0.2387 target0 0.3000 c0_hat -0.0613 c0 -0.0132 lambda0 0.1216 lagrangian0 -0.0075 a 0.4764 b 1.4469 p0 0.7764 pc 0.0711 p1 0.1524 selected 0.2236
+# epoch 11 iter 4092: dev loss 1.2798 ce 1.2780 cost0_l0 0.3414 target0 0.3000 c0_hat 0.0414 c0 0.0150 lambda0 0.1204 lagrangian0 0.0050 a 0.5179 b 1.2349 acc 0.4423 p0 0.6904 pc 0.0515 p1 0.2581 selected 0.3096
+***highscore*** 1.2798
+Epoch 12 Iter 4100 time=2m loss=1.2342 ce 1.4457 cost0_l0 0.3521 target0 0.3000 c0_hat 0.0521 c0 0.0141 lambda0 0.1209 lagrangian0 0.0063 a 0.5625 b 1.1703 p0 0.6746 pc 0.1164 p1 0.2091 selected 0.3254
+Shuffling training data
+Epoch 12 Iter 4200 time=2m loss=1.2149 ce 1.0885 cost0_l0 0.3906 target0 0.3000 c0_hat 0.0906 c0 0.0628 lambda0 0.1264 lagrangian0 0.0115 a 0.5629 b 1.0571 p0 0.6288 pc 0.1034 p1 0.2677 selected 0.3712
+Epoch 12 Iter 4300 time=2m loss=1.2375 ce 1.1131 cost0_l0 0.2151 target0 0.3000 c0_hat -0.0849 c0 0.0118 lambda0 0.1322 lagrangian0 -0.0112 a 0.4264 b 1.8098 p0 0.7689 pc 0.0777 p1 0.1534 selected 0.2311
+Epoch 12 Iter 4400 time=2m loss=1.2409 ce 1.3031 cost0_l0 0.2166 target0 0.3000 c0_hat -0.0834 c0 -0.0189 lambda0 0.1303 lagrangian0 -0.0109 a 0.4104 b 1.8079 p0 0.8094 pc 0.0547 p1 0.1358 selected 0.1906
+# epoch 12 iter 4433: dev loss 1.2947 ce 1.2966 cost0_l0 0.2885 target0 0.3000 c0_hat -0.0115 c0 -0.0146 lambda0 0.1289 lagrangian0 -0.0015 a 0.4856 b 1.4718 acc 0.4369 p0 0.7432 pc 0.0466 p1 0.2102 selected 0.2568
+Shuffling training data
+Epoch 13 Iter 4500 time=2m loss=1.2241 ce 1.2864 cost0_l0 0.3300 target0 0.3000 c0_hat 0.0300 c0 -0.0043 lambda0 0.1276 lagrangian0 0.0038 a 0.4754 b 1.6313 p0 0.6860 pc 0.0950 p1 0.2190 selected 0.3140
+Epoch 13 Iter 4600 time=2m loss=1.2375 ce 1.1822 cost0_l0 0.2656 target0 0.3000 c0_hat -0.0344 c0 -0.0016 lambda0 0.1276 lagrangian0 -0.0044 a 0.4654 b 1.5240 p0 0.7451 pc 0.1080 p1 0.1469 selected 0.2549
+Epoch 13 Iter 4700 time=2m loss=1.2255 ce 1.4538 cost0_l0 0.2728 target0 0.3000 c0_hat -0.0272 c0 -0.0049 lambda0 0.1273 lagrangian0 -0.0035 a 0.5224 b 1.4590 p0 0.7438 pc 0.0880 p1 0.1683 selected 0.2562
+# epoch 13 iter 4774: dev loss 1.2979 ce 1.2958 cost0_l0 0.3056 target0 0.3000 c0_hat 0.0056 c0 0.0164 lambda0 0.1280 lagrangian0 0.0007 a 0.5293 b 1.5193 acc 0.4405 p0 0.7240 pc 0.0594 p1 0.2166 selected 0.2760
+Shuffling training data
+Epoch 14 Iter 4800 time=2m loss=1.2110 ce 1.2680 cost0_l0 0.3014 target0 0.3000 c0_hat 0.0014 c0 0.0065 lambda0 0.1286 lagrangian0 0.0002 a 0.5036 b 1.6013 p0 0.7174 pc 0.0889 p1 0.1937 selected 0.2826
+Epoch 14 Iter 4900 time=2m loss=1.2325 ce 1.1453 cost0_l0 0.2093 target0 0.3000 c0_hat -0.0907 c0 -0.0308 lambda0 0.1273 lagrangian0 -0.0115 a 0.4208 b 1.9617 p0 0.8145 pc 0.0688 p1 0.1166 selected 0.1855
+Epoch 14 Iter 5000 time=2m loss=1.2447 ce 1.1135 cost0_l0 0.2456 target0 0.3000 c0_hat -0.0544 c0 -0.0420 lambda0 0.1224 lagrangian0 -0.0067 a 0.4855 b 1.7219 p0 0.7609 pc 0.0870 p1 0.1522 selected 0.2391
+Epoch 14 Iter 5100 time=2m loss=1.2154 ce 1.1583 cost0_l0 0.3486 target0 0.3000 c0_hat 0.0486 c0 -0.0232 lambda0 0.1175 lagrangian0 0.0057 a 0.5768 b 1.4129 p0 0.6425 pc 0.1447 p1 0.2127 selected 0.3575
+# epoch 14 iter 5115: dev loss 1.2954 ce 1.2937 cost0_l0 0.3790 target0 0.3000 c0_hat 0.0790 c0 0.0142 lambda0 0.1175 lagrangian0 0.0093 a 0.6346 b 1.3763 acc 0.4505 p0 0.6422 pc 0.0836 p1 0.2741 selected 0.3578
+Shuffling training data
+Epoch 15 Iter 5200 time=2m loss=1.1990 ce 1.3845 cost0_l0 0.4220 target0 0.3000 c0_hat 0.1220 c0 0.0656 lambda0 0.1226 lagrangian0 0.0150 a 0.6603 b 1.0371 p0 0.5828 pc 0.1216 p1 0.2956 selected 0.4172
+Epoch 15 Iter 5300 time=2m loss=1.1992 ce 1.0890 cost0_l0 0.3379 target0 0.3000 c0_hat 0.0379 c0 0.0596 lambda0 0.1315 lagrangian0 0.0050 a 0.5421 b 1.5372 p0 0.6774 pc 0.1129 p1 0.2097 selected 0.3226
+Epoch 15 Iter 5400 time=2m loss=1.2105 ce 1.2549 cost0_l0 0.2542 target0 0.3000 c0_hat -0.0458 c0 -0.0056 lambda0 0.1352 lagrangian0 -0.0062 a 0.4701 b 1.9312 p0 0.7683 pc 0.0898 p1 0.1418 selected 0.2317
+# epoch 15 iter 5456: dev loss 1.2749 ce 1.2767 cost0_l0 0.2413 target0 0.3000 c0_hat -0.0587 c0 -0.0137 lambda0 0.1342 lagrangian0 -0.0079 a 0.4918 b 2.0275 acc 0.4369 p0 0.7920 pc 0.0569 p1 0.1511 selected 0.2080
+***highscore*** 1.2749
+Shuffling training data
+Epoch 16 Iter 5500 time=2m loss=1.2050 ce 1.1913 cost0_l0 0.3114 target0 0.3000 c0_hat 0.0114 c0 -0.0362 lambda0 0.1316 lagrangian0 0.0015 a 0.5449 b 1.5982 p0 0.7111 pc 0.0978 p1 0.1911 selected 0.2889
+Epoch 16 Iter 5600 time=2m loss=1.1985 ce 1.0867 cost0_l0 0.3207 target0 0.3000 c0_hat 0.0207 c0 0.0018 lambda0 0.1302 lagrangian0 0.0027 a 0.5547 b 1.5712 p0 0.7249 pc 0.0843 p1 0.1908 selected 0.2751
+Epoch 16 Iter 5700 time=2m loss=1.2041 ce 1.2558 cost0_l0 0.2429 target0 0.3000 c0_hat -0.0571 c0 -0.0025 lambda0 0.1306 lagrangian0 -0.0075 a 0.4510 b 2.0797 p0 0.7525 pc 0.0858 p1 0.1617 selected 0.2475
+# epoch 16 iter 5797: dev loss 1.3049 ce 1.3052 cost0_l0 0.3185 target0 0.3000 c0_hat 0.0185 c0 -0.0025 lambda0 0.1290 lagrangian0 0.0024 a 0.5674 b 1.6060 acc 0.4469 p0 0.7110 pc 0.0709 p1 0.2181 selected 0.2890
+Epoch 17 Iter 5800 time=2m loss=1.1998 ce 1.2512 cost0_l0 0.2772 target0 0.3000 c0_hat -0.0228 c0 -0.0053 lambda0 0.1289 lagrangian0 -0.0029 a 0.5421 b 1.5207 p0 0.7443 pc 0.0800 p1 0.1757 selected 0.2557
+Shuffling training data
+Epoch 17 Iter 5900 time=2m loss=1.1813 ce 1.0983 cost0_l0 0.2970 target0 0.3000 c0_hat -0.0030 c0 -0.0136 lambda0 0.1278 lagrangian0 -0.0004 a 0.5661 b 1.5090 p0 0.7233 pc 0.1024 p1 0.1743 selected 0.2767
+Epoch 17 Iter 6000 time=3m loss=1.1943 ce 1.0997 cost0_l0 0.3827 target0 0.3000 c0_hat 0.0827 c0 -0.0013 lambda0 0.1268 lagrangian0 0.0105 a 0.6109 b 1.3966 p0 0.6880 pc 0.0992 p1 0.2128 selected 0.3120
+Epoch 17 Iter 6100 time=3m loss=1.1986 ce 1.2428 cost0_l0 0.3246 target0 0.3000 c0_hat 0.0246 c0 0.0256 lambda0 0.1281 lagrangian0 0.0032 a 0.5554 b 1.5005 p0 0.7052 pc 0.0941 p1 0.2007 selected 0.2948
+# epoch 17 iter 6138: dev loss 1.2789 ce 1.2762 cost0_l0 0.2829 target0 0.3000 c0_hat -0.0171 c0 0.0210 lambda0 0.1301 lagrangian0 -0.0022 a 0.5396 b 1.8122 acc 0.4441 p0 0.7496 pc 0.0659 p1 0.1845 selected 0.2504
+Shuffling training data
+Epoch 18 Iter 6200 time=3m loss=1.1903 ce 1.2178 cost0_l0 0.2722 target0 0.3000 c0_hat -0.0278 c0 -0.0045 lambda0 0.1308 lagrangian0 -0.0036 a 0.5220 b 1.8556 p0 0.7890 pc 0.0888 p1 0.1223 selected 0.2110
+Epoch 18 Iter 6300 time=3m loss=1.1677 ce 1.1527 cost0_l0 0.3174 target0 0.3000 c0_hat 0.0174 c0 0.0098 lambda0 0.1299 lagrangian0 0.0023 a 0.6071 b 1.7740 p0 0.6943 pc 0.0847 p1 0.2210 selected 0.3057
+Epoch 18 Iter 6400 time=3m loss=1.1751 ce 1.4767 cost0_l0 0.2838 target0 0.3000 c0_hat -0.0162 c0 0.0220 lambda0 0.1328 lagrangian0 -0.0021 a 0.5722 b 1.7184 p0 0.7332 pc 0.0850 p1 0.1818 selected 0.2668
+# epoch 18 iter 6479: dev loss 1.2829 ce 1.2822 cost0_l0 0.2584 target0 0.3000 c0_hat -0.0416 c0 0.0053 lambda0 0.1349 lagrangian0 -0.0056 a 0.5364 b 2.0484 acc 0.4541 p0 0.7720 pc 0.0582 p1 0.1698 selected 0.2280
+Shuffling training data
+Epoch 19 Iter 6500 time=3m loss=1.1979 ce 1.3908 cost0_l0 0.2720 target0 0.3000 c0_hat -0.0280 c0 -0.0178 lambda0 0.1345 lagrangian0 -0.0038 a 0.5352 b 1.7427 p0 0.7397 pc 0.0900 p1 0.1703 selected 0.2603
+Epoch 19 Iter 6600 time=3m loss=1.1662 ce 1.2486 cost0_l0 0.2400 target0 0.3000 c0_hat -0.0600 c0 0.0001 lambda0 0.1335 lagrangian0 -0.0080 a 0.5374 b 2.1049 p0 0.7616 pc 0.0728 p1 0.1656 selected 0.2384
+Epoch 19 Iter 6700 time=3m loss=1.1845 ce 1.1565 cost0_l0 0.3371 target0 0.3000 c0_hat 0.0371 c0 0.0026 lambda0 0.1330 lagrangian0 0.0049 a 0.6349 b 1.8007 p0 0.6901 pc 0.0868 p1 0.2231 selected 0.3099
+Epoch 19 Iter 6800 time=3m loss=1.1855 ce 1.2167 cost0_l0 0.3353 target0 0.3000 c0_hat 0.0353 c0 -0.0048 lambda0 0.1324 lagrangian0 0.0047 a 0.6160 b 1.6695 p0 0.6733 pc 0.1010 p1 0.2257 selected 0.3267
+# epoch 19 iter 6820: dev loss 1.2671 ce 1.2672 cost0_l0 0.2873 target0 0.3000 c0_hat -0.0127 c0 -0.0005 lambda0 0.1323 lagrangian0 -0.0017 a 0.5809 b 1.9327 acc 0.4487 p0 0.7393 pc 0.0725 p1 0.1882 selected 0.2607
+***highscore*** 1.2671
+Shuffling training data
+Epoch 20 Iter 6900 time=3m loss=1.1413 ce 1.0997 cost0_l0 0.2437 target0 0.3000 c0_hat -0.0563 c0 -0.0046 lambda0 0.1313 lagrangian0 -0.0074 a 0.5380 b 2.1012 p0 0.7500 pc 0.0948 p1 0.1552 selected 0.2500
+Epoch 20 Iter 7000 time=3m loss=1.1407 ce 1.0378 cost0_l0 0.3312 target0 0.3000 c0_hat 0.0312 c0 0.0137 lambda0 0.1323 lagrangian0 0.0041 a 0.6476 b 1.7422 p0 0.6759 pc 0.1139 p1 0.2101 selected 0.3241
+Epoch 20 Iter 7100 time=3m loss=1.1732 ce 1.2087 cost0_l0 0.2544 target0 0.3000 c0_hat -0.0456 c0 0.0095 lambda0 0.1342 lagrangian0 -0.0061 a 0.5999 b 1.9615 p0 0.7291 pc 0.0813 p1 0.1897 selected 0.2709
+# epoch 20 iter 7161: dev loss 1.2725 ce 1.2702 cost0_l0 0.3182 target0 0.3000 c0_hat 0.0182 c0 0.0171 lambda0 0.1352 lagrangian0 0.0024 a 0.6441 b 1.8159 acc 0.4532 p0 0.7029 pc 0.0793 p1 0.2178 selected 0.2971
+Shuffling training data
+Epoch 21 Iter 7200 time=3m loss=1.1874 ce 1.2579 cost0_l0 0.3137 target0 0.3000 c0_hat 0.0137 c0 0.0076 lambda0 0.1361 lagrangian0 0.0019 a 0.6240 b 2.0066 p0 0.6868 pc 0.1127 p1 0.2004 selected 0.3132
+Epoch 21 Iter 7300 time=3m loss=1.1293 ce 1.1254 cost0_l0 0.3822 target0 0.3000 c0_hat 0.0822 c0 0.0172 lambda0 0.1372 lagrangian0 0.0113 a 0.7557 b 1.5106 p0 0.6154 pc 0.1290 p1 0.2557 selected 0.3846
+Epoch 21 Iter 7400 time=3m loss=1.1675 ce 1.1573 cost0_l0 0.2458 target0 0.3000 c0_hat -0.0542 c0 0.0339 lambda0 0.1415 lagrangian0 -0.0077 a 0.5498 b 2.1136 p0 0.7582 pc 0.0806 p1 0.1612 selected 0.2418
+Epoch 21 Iter 7500 time=3m loss=1.1721 ce 1.1843 cost0_l0 0.2796 target0 0.3000 c0_hat -0.0204 c0 0.0027 lambda0 0.1430 lagrangian0 -0.0029 a 0.6409 b 1.9727 p0 0.7170 pc 0.1151 p1 0.1679 selected 0.2830
+# epoch 21 iter 7502: dev loss 1.2609 ce 1.2594 cost0_l0 0.3106 target0 0.3000 c0_hat 0.0106 c0 0.0103 lambda0 0.1434 lagrangian0 0.0015 a 0.6397 b 1.9189 acc 0.4659 p0 0.7136 pc 0.0752 p1 0.2111 selected 0.2864
+***highscore*** 1.2609
+Shuffling training data
+Epoch 22 Iter 7600 time=3m loss=1.1405 ce 1.0864 cost0_l0 0.3649 target0 0.3000 c0_hat 0.0649 c0 0.0287 lambda0 0.1457 lagrangian0 0.0095 a 0.7302 b 1.4275 p0 0.6343 pc 0.1287 p1 0.2370 selected 0.3657
+Epoch 22 Iter 7700 time=3m loss=1.1211 ce 1.1221 cost0_l0 0.2839 target0 0.3000 c0_hat -0.0161 c0 0.0433 lambda0 0.1517 lagrangian0 -0.0024 a 0.6381 b 1.7025 p0 0.7352 pc 0.0897 p1 0.1751 selected 0.2648
+Epoch 22 Iter 7800 time=3m loss=1.1714 ce 1.4618 cost0_l0 0.3579 target0 0.3000 c0_hat 0.0579 c0 0.0226 lambda0 0.1570 lagrangian0 0.0091 a 0.6182 b 1.9833 p0 0.7315 pc 0.0837 p1 0.1847 selected 0.2685
+# epoch 22 iter 7843: dev loss 1.2724 ce 1.2749 cost0_l0 0.2288 target0 0.3000 c0_hat -0.0712 c0 -0.0159 lambda0 0.1572 lagrangian0 -0.0112 a 0.5461 b 2.5294 acc 0.4432 p0 0.8023 pc 0.0592 p1 0.1385 selected 0.1977
+Shuffling training data
+Epoch 23 Iter 7900 time=3m loss=1.1833 ce 1.0598 cost0_l0 0.3542 target0 0.3000 c0_hat 0.0542 c0 -0.0178 lambda0 0.1538 lagrangian0 0.0083 a 0.7149 b 1.6152 p0 0.6508 pc 0.1050 p1 0.2443 selected 0.3492
+Epoch 23 Iter 8000 time=3m loss=1.1307 ce 1.2138 cost0_l0 0.4150 target0 0.3000 c0_hat 0.1150 c0 0.0049 lambda0 0.1532 lagrangian0 0.0176 a 0.8230 b 1.6344 p0 0.5987 pc 0.1360 p1 0.2654 selected 0.4013
+Epoch 23 Iter 8100 time=4m loss=1.1229 ce 1.0182 cost0_l0 0.3173 target0 0.3000 c0_hat 0.0173 c0 0.0308 lambda0 0.1565 lagrangian0 0.0027 a 0.6558 b 1.7267 p0 0.7242 pc 0.0773 p1 0.1985 selected 0.2758
+# epoch 23 iter 8184: dev loss 1.3067 ce 1.3031 cost0_l0 0.3166 target0 0.3000 c0_hat 0.0166 c0 0.0225 lambda0 0.1603 lagrangian0 0.0026 a 0.6957 b 1.9601 acc 0.4405 p0 0.7038 pc 0.0754 p1 0.2207 selected 0.2962
+Epoch 24 Iter 8200 time=4m loss=1.1412 ce 1.1066 cost0_l0 0.2681 target0 0.3000 c0_hat -0.0319 c0 0.0127 lambda0 0.1614 lagrangian0 -0.0052 a 0.6226 b 1.8095 p0 0.7324 pc 0.0907 p1 0.1769 selected 0.2676
+Shuffling training data
+Epoch 24 Iter 8300 time=4m loss=1.1304 ce 1.3089 cost0_l0 0.2553 target0 0.3000 c0_hat -0.0447 c0 0.0042 lambda0 0.1631 lagrangian0 -0.0073 a 0.6031 b 2.2058 p0 0.7506 pc 0.0757 p1 0.1737 selected 0.2494
+Epoch 24 Iter 8400 time=4m loss=1.1207 ce 1.1686 cost0_l0 0.2429 target0 0.3000 c0_hat -0.0571 c0 -0.0027 lambda0 0.1633 lagrangian0 -0.0093 a 0.5963 b 2.3408 p0 0.7637 pc 0.0832 p1 0.1531 selected 0.2363
+Epoch 24 Iter 8500 time=4m loss=1.1163 ce 1.1284 cost0_l0 0.3320 target0 0.3000 c0_hat 0.0320 c0 0.0004 lambda0 0.1626 lagrangian0 0.0052 a 0.6825 b 1.7257 p0 0.7019 pc 0.0938 p1 0.2043 selected 0.2981
+# epoch 24 iter 8525: dev loss 1.2788 ce 1.2774 cost0_l0 0.3028 target0 0.3000 c0_hat 0.0028 c0 0.0086 lambda0 0.1631 lagrangian0 0.0004 a 0.6798 b 2.0557 acc 0.4550 p0 0.7207 pc 0.0746 p1 0.2047 selected 0.2793
+# Done training
+# Loading best model
+# Evaluating
+best model iter 7502: dev loss 1.2607 ce 1.2594 cost0_l0 0.3106 target0 0.3000 c0_hat 0.0106 c0 0.0092 lambda0 0.1440 lagrangian0 0.0015 a 0.6397 b 1.9189 acc 0.4659 p0 0.7136 pc 0.0752 p1 0.2111 selected 0.2864 test loss 1.2606 ce 1.2594 cost0_l0 0.3106 target0 0.3000 c0_hat 0.0106 c0 0.0085 lambda0 0.1445 lagrangian0 0.0015 a 0.6397 b 1.9189 acc 0.4659 p0 0.7136 pc 0.0752 p1 0.2111 selected 0.2864
+test loss 1.2606171189265534
+test ce 1.2593904219346557
+test cost0_l0 0.3106447430925294
+test target0 0.29999999999972754
+test c0_hat 0.010644731171872885
+test c0 0.008487839423887146
+test lambda0 0.14452948990340103
+test lagrangian0 0.0015266779817842194
+test a 0.6396986158672225
+test b 1.9188909398528367
+test acc 0.4659400544954896
+test p0 0.7136410642098
+test pc 0.07520917551940984
+test p1 0.21114976027074311
+test selected 0.2863589357902
+
+--- stderr ---
+./environment/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(

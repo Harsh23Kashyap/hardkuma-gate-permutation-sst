@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Do HardKuma gates need their own positions?</title>
+  <meta name="description" content="A rerun of HardKuma rationales on SST sentiment, with a test of whether the classifier depends on where the extractor put its gates.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">A study of Bastings, Aziz and Titov, ACL 2019</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="q">
+      <h1 id="q">Does the classifier need the gates where its extractor put them?</h1>
+      <p class="lede">The paper trains an extractor that keeps a few words of a movie review and a classifier that reads only those words. We moved the same gate values to random positions inside each sentence and measured what the classifier lost.</p>
+      <h2 class="h-cond">SST test split, all 2210 sentences, shuffle seed 7</h2>
+      <dl class="pair-list figures">
+        <dt>Own gates</dt><dd><span class="num">45.57%</span> correct (1007 of 2210)</dd>
+        <dt>Same gates, shuffled positions</dt><dd><span class="num">36.15%</span> correct (799 of 2210)</dd>
+        <dt>Paired difference</dt><dd><span class="num">9.41</span> points, 95% interval 7.22 to 11.60</dd>
+      </dl>
+      <div id="example" class="example" aria-live="polite"></div>
+      <p><a class="action" href="#bench">Open a test sentence</a></p>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section aria-labelledby="paper">
+      <h2 id="paper">The paper</h2>
+      <p>Bastings, Aziz and Titov, "Interpretable Neural Predictions with Differentiable Binary Variables" (ACL 2019), want a text classifier that shows its evidence. One network, the extractor, puts a gate on every word. A second network, the classifier, reads the words through those gates and predicts the label. The gates come from a stretched and clipped Kumaraswamy distribution, which the paper calls HardKuma: a gate can be exactly shut, exactly open, or in between, and the whole model still trains by ordinary gradients. A penalty keeps the share of open gates near a target, so the explanation stays short.</p>
+      <p>On the Stanford Sentiment Treebank with five classes, the paper reports that HardKuma at about 40% selected text reaches 45.84% test accuracy.</p>
+    </section>
+
+    <section aria-labelledby="repro">
+      <h2 id="repro">What we reproduced: validation split, upstream code, 25 epochs</h2>
+      <p>We retrained the authors' released code without changes, on CPU, and judged it on the validation split only. With the paper's 25 epochs, the full-text model reached 45.23% (paper 46.3) and HardKuma with a 30% target reached 46.59% (513 of 1101). Both sat inside the tolerance we wrote before the runs. These are one training seed each.</p>
+    </section>
+
+    <section aria-labelledby="ext">
+      <h2 id="ext">Our extension: test split, gate positions shuffled, seed 7</h2>
+      <p>The paper measures accuracy against the share of text kept and counts kept words by sentiment class. It does not test whether the classifier uses those exact positions. Our control keeps the number of open gates and their values in each sentence and moves them to random positions. If the classifier only needed a short input, accuracy would barely move.</p>
+      <figure class="chart">
+        <figcaption>Accuracy on the 2210 test sentences, bar length on a scale to 60%</figcaption>
+        <ul class="bars">
+          <li><span class="bar-label">Own gates</span><span class="bar-row"><span class="bar own" style="width: calc(45.57% / 0.6)"></span><span class="bar-val">45.57%</span></span></li>
+          <li><span class="bar-label">Shuffled gates</span><span class="bar-row"><span class="bar perm" style="width: calc(36.15% / 0.6)"></span><span class="bar-val">36.15%</span></span></li>
+        </ul>
+      </figure>
+      <p>418 sentences were right only with their own gates and 210 only with shuffled gates (exact McNemar p 7.6e-17). The protocol, sealed before the test split was read, asked for a difference of at least 3.0 points with p below 0.05, so the hypothesis is supported.</p>
+      <h3>Shuffle seed 8, same checkpoint</h3>
+      <p>With seed 8 the difference is 9.91 points (426 and 207 discordant), 0.50 points from seed 7 against a tolerance of 2.0.</p>
+      <h3>Which words the gates land on: test split, seed 7</h3>
+      <p>28.18% of non-padding test tokens have a gate above 0. Of the tokens the extractor kept, 33.03% carry a non-neutral SST word label, against 15.72% of the shuffled positions: a difference of 17.31 points (bootstrap 95% interval 16.54 to 18.14).</p>
+    </section>
+
+    <section id="bench" aria-labelledby="bench-h" tabindex="-1">
+      <h2 id="bench-h">Case bench: one test sentence, own gates against shuffled gates</h2>
+      <p class="note">Words are the SST test tree leaves. Names of people in these reviews are replaced with [redacted]; any capitalised word after the first, and a first word that never appears in lower case in the test split, is treated as a name. The saved run keeps counts for each sentence, not the gate on each word, so the strip marks which words carry sentiment, not which ones were kept.</p>
+      <div id="app" hidden></div>
+    </section>
+
+    <details>
+      <summary>Methods</summary>
+      <p>One HardKuma checkpoint trained with the upstream code (a 30% target, 25 epochs). For each test sentence we ran the classifier twice: once with the extractor's gates, once with the same gate values permuted across that sentence's positions (padding excluded). Correctness is paired by sentence; the difference has a 95% interval and an exact McNemar test. The protocol, the analysis script and the checkpoint were hashed before the test split was read.</p>
+    </details>
+    <details>
+      <summary>Limits</summary>
+      <ul>
+        <li>One trained checkpoint, one training seed, one selection target, SST only. The result describes this model, not HardKuma in general.</li>
+        <li>Shuffling also breaks the phrases around the chosen words, so the gap cannot separate "the right words" from "well-formed spans". A control that moves whole spans is unrun.</li>
+        <li>Our 45.57% test accuracy is close to the paper's 45.84%, but the paper's model kept about 40% of the text and ours kept 28.18%, so this comparison is descriptive only.</li>
+        <li>The Bernoulli (REINFORCE) baseline and other training seeds are unrun.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Evidence and what went wrong</summary>
+      <p>The first independent check of our test run failed: output rows were written under the wrong sentence (111 of 2210 rows matched), so the first selection rate (20.95%) and word-label check (1.25 points) are withdrawn. The accuracy result did not depend on that loop. A written amendment fixed only the pairing; the amended run passes the same validator, with 2210 of 2210 rows matching their sentence and 6 of 6 planted corruptions rejected. Every figure on this page comes from the amended run and its claims file.</p>
+    </details>
+    <details>
+      <summary>Sources and licenses</summary>
+      <ul>
+        <li>Paper: Bastings, Aziz and Titov, ACL 2019, <a href="https://aclanthology.org/P19-1284/">ACL Anthology P19-1284</a>.</li>
+        <li>Code: <a href="https://github.com/bastings/interpretable_predictions">bastings/interpretable_predictions</a>, MIT license.</li>
+        <li>Data: Stanford Sentiment Treebank (Socher et al., 2013), test trees from the stanfordnlp/sst conversion on Hugging Face.</li>
+        <li>Design review used the unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+      </ul>
+    </details>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Interpretable Neural Predictions with Differentiable Binary Variables"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

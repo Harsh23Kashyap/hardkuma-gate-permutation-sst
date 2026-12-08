@@ -1,0 +1,18 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/run_extension.py 7 extension-test (runs the two PROTOCOL.md Methods commands: ext_eval.py on test.txt with seed 7 --require-seal, then analyze.py --require-seal)",
+ "started": "2026-12-05T23:08:27+0530",
+ "finished": "2026-12-05T23:09:18+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-test/per_sentence.jsonl",
+  "results/extension-test/summary.json",
+  "results/extension-test/analysis.json",
+  "results/extension-test-meta/progress.jsonl",
+  "results/extension-test-meta/receipt-ext_eval.json.gz",
+  "results/extension-test-meta/receipt-analyze.json.gz",
+  "results/extension-test-meta/ext_eval.log",
+  "results/extension-test-meta/analyze.log"
+ ],
+ "receipts": 2
+}

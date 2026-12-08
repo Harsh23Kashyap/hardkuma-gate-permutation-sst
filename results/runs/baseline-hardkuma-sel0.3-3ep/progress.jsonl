@@ -1,0 +1,2 @@
+{"event": "start", "cmd": ["./environment/.venv/bin/python", "-m", "latent_rationale.sst.train", "--word_vectors", "../../cache/datasets/glove-sst-filtered-bastings/glove.840B.300d.sst.txt", "--save_path", "./results/runs/baseline-hardkuma-sel0.3-3ep/out", "--model", "latent", "--selection", "0.3", "--num_iterations", "-3"], "upstream_commit": "fef61833bd22205dc2d4f77e2c0ed3f40cbe8ea6"}
+{"event": "end", "returncode": 0, "seconds": 52.567}

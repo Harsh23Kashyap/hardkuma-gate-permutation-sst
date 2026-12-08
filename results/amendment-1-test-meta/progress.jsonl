@@ -1,0 +1,4 @@
+{"event": "start", "step": "ext_eval", "cmd": ["./environment/.venv/bin/python", "./scripts/ext_eval_amend1.py", "./results/runs/baseline-hardkuma-sel0.3-25ep/out/model.pt", "../../cache/datasets/sst-ptb-trees/test.txt", "./results/amendment-1-test", "7", "--require-seal"]}
+{"event": "end", "step": "ext_eval", "returncode": 0, "seconds": 3.395, "timed_out": false}
+{"event": "start", "step": "analyze", "cmd": ["./environment/.venv/bin/python", "./scripts/analyze.py", "./results/amendment-1-test/per_sentence.jsonl", "./results/amendment-1-test/analysis.json", "--require-seal"]}
+{"event": "end", "step": "analyze", "returncode": 0, "seconds": 2.118, "timed_out": false}
