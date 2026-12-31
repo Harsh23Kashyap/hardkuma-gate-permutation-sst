@@ -1,5 +1,7 @@
 # Do HardKuma rationales matter where they sit? A permutation test on SST
 
+[Study website](https://harsh23kashyap.github.io/hardkuma-gate-permutation-sst/)
+
 This project retrains the HardKuma rationale model of Bastings, Aziz and Titov, "Interpretable Neural Predictions with Differentiable Binary Variables" (ACL 2019, https://aclanthology.org/P19-1284.pdf) from its MIT-licensed code (https://github.com/bastings/interpretable_predictions, commit fef61833) on the Stanford Sentiment Treebank, 5 classes, and asks whether the classifier depend on the positions its extractor chose, or only on how many gates are open.
 
 ## Finding
