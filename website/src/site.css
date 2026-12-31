@@ -17,7 +17,7 @@ body { font: 17px/1.6 var(--serif); }
 .masthead { padding-top: 32px; }
 .kicker { font: 500 15px/1.4 var(--sans); color: var(--muted); margin: 0; }
 h1, h2, h3 { font-family: var(--sans); font-weight: 500; line-height: 1.2; margin: 48px 0 8px; }
-h1 { font-size: 40px; margin-top: 16px; }
+h1 { font-size: 40px; margin-top: 16px; overflow-wrap: anywhere; }
 h2 { font-size: 25px; }
 h3 { font-size: 20px; margin-top: 32px; }
 .h-cond { font-size: 17px; color: var(--muted); margin-top: 24px; }

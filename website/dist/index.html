@@ -7,8 +7,6 @@
   <meta name="color-scheme" content="light dark">
   <title>Do HardKuma gates need their own positions?</title>
   <meta name="description" content="A rerun of HardKuma rationales on SST sentiment, with a test of whether the classifier depends on where the extractor put its gates.">
-  <script type="module" crossorigin src="/hardkuma-gate-permutation-sst/assets/main-yw7ihuEM.js"></script>
-  <link rel="stylesheet" crossorigin href="/hardkuma-gate-permutation-sst/assets/main-DWRn3O65.css">
 <style id="study-focus-visibility">
 @layer study-focus-visibility {
   :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
@@ -18,6 +16,8 @@
   }
 }
 </style>
+  <script type="module" crossorigin src="/hardkuma-gate-permutation-sst/assets/main-TNZjHT_N.js"></script>
+  <link rel="stylesheet" crossorigin href="/hardkuma-gate-permutation-sst/assets/main-DtFnfYmi.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="q">
-      <h1 id="q">Does the classifier need the gates where its extractor put them?</h1>
+      <h1 id="q">Does it matter which words the classifier keeps?</h1>
       <p class="lede">The paper trains an extractor that keeps a few words of a movie review and a classifier that reads only those words. We moved the same gate values to random positions inside each sentence and measured what the classifier lost.</p>
       <h2 class="h-cond">SST test split, all 2210 sentences, shuffle seed 7</h2>
       <dl class="pair-list figures">
