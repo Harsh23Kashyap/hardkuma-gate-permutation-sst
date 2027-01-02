@@ -25,15 +25,18 @@
   <main id="main">
     <section class="hero" aria-labelledby="q">
       <h1 id="q">Does it matter which words the classifier keeps?</h1>
-      <p class="lede">The paper trains an extractor that keeps a few words of a movie review and a classifier that reads only those words. We moved the same gate values to random positions inside each sentence and measured what the classifier lost.</p>
+      <p class="lede">On <strong>2,210 test sentences</strong>, the classifier scored <strong>45.57% with the words it selected</strong> and 36.15% when the same gate values were shuffled to other positions. This was one trained checkpoint.</p>
+      <p><a class="action" href="#bench">Compare word selections on a saved sentence</a></p>
+      <details>
+        <summary>See the counts and paired interval</summary>
       <h2 class="h-cond">SST test split, all 2210 sentences, shuffle seed 7</h2>
       <dl class="pair-list figures">
         <dt>Own gates</dt><dd><span class="num">45.57%</span> correct (1007 of 2210)</dd>
         <dt>Same gates, shuffled positions</dt><dd><span class="num">36.15%</span> correct (799 of 2210)</dd>
         <dt>Paired difference</dt><dd><span class="num">9.41</span> points, 95% interval 7.22 to 11.60</dd>
       </dl>
+      </details>
       <div id="example" class="example" aria-live="polite"></div>
-      <p><a class="action" href="#bench">Open a test sentence</a></p>
     </section>
 
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
